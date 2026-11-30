@@ -5,6 +5,11 @@
 
 # Alte Adresse des Website-Checks
 [[redirects]]
+  from = "/instagram"
+  to = "/links"
+  status = 301
+
+[[redirects]]
   from = "/tools"
   to = "/website-check"
   status = 301
