@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Business-Gehirn für Claude | TIKABI</title>
+<meta name="description" content="Ein Ordner, der dein Business kennt: Mit der Vorlage und dem Guide schreibt Claude in deinem Ton und du musst nicht jedes Mal bei null anfangen. Als Guide für 29 € oder gemeinsam eingerichtet für 249 €.">
+<meta name="p:domain_verify" content="5758fb57194a7e2609e9ad555586eedd">
+<meta name="google-site-verification" content="5LhZcGlSAefq8kenro6ZX5SdHKt6UUN-iXRevz3vAdQ">
+<link rel="canonical" href="https://tikabi.de/business-gehirn">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TIKABI">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Dein Business-Gehirn für Claude | TIKABI">
+<meta property="og:description" content="Ein Ordner, der dein Business kennt: Mit der Vorlage und dem Guide schreibt Claude in deinem Ton und du musst nicht jedes Mal bei null anfangen. Als Guide für 29 € oder gemeinsam eingerichtet für 249 €.">
+<meta property="og:url" content="https://tikabi.de/business-gehirn">
+<meta property="og:image" content="https://tikabi.de/assets/img/og-tikabi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TIKABI: Webdesign und digitale Helfer für selbstständige Frauen">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Muss ich programmieren können?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Claude Code klingt technisch, du arbeitest aber ganz normal im Chat. Der Unterschied ist nur, dass Claude deinen Ordner lesen und Dateien darin ergänzen kann."}}, {"@type": "Question", "name": "Welches Claude-Abo brauche ich?", "acceptedAnswer": {"@type": "Answer", "text": "Ein bezahltes Abo, mit dem du Claude Code in der Claude-App nutzen kannst. Welche Abos das sind, siehst du bei Anthropic. Die Angebote können sich ändern, deshalb nenne ich hier keinen Preis."}}, {"@type": "Question", "name": "Was passiert mit meinen Daten?", "acceptedAnswer": {"@type": "Answer", "text": "Der Ordner liegt auf deinem Computer. Wenn du mit Claude arbeitest, werden die Inhalte, die Claude dafür liest, an Anthropic übertragen. Lege deshalb keine Passwörter und keine sensiblen Daten deiner Kundinnen in den Ordner. Im Guide steht, worauf du achten solltest."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Guide und Einrichtung?", "acceptedAnswer": {"@type": "Answer", "text": "Die Schritte sind dieselben. Mit dem Guide machst du sie selbst. Bei der Einrichtung machen wir sie zusammen, ich bereite deine Markenstimme aus deinen Texten vor und passe die Regeln an deinen Alltag an. Nach zwei Wochen schauen wir gemeinsam, was noch hakt."}}, {"@type": "Question", "name": "Funktioniert das auch mit ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Vorlage und Guide sind für Claude Code gemacht. Die Idee mit dem Ordner lässt sich übertragen, die Anleitung Schritt für Schritt gilt aber nur für Claude."}}]}</script>
+<meta name="theme-color" content="#1A1233">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tikabi.css">
+</head>
+<body data-page="guides" data-world="calm">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<!-- Die Welt: bleibt über alle Seiten bestehen -->
+<div class="world" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="orb orb--1"><i></i></div>
+  <div class="orb orb--2"><i></i></div>
+  <div class="orb orb--3"><i></i></div>
+  <canvas id="stars"></canvas>
+</div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" data-nav="home" aria-label="TIKABI, zur Startseite">TIKABI</a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="shop.html" data-nav="guides" aria-current="page">Guides</a>
+      <a href="website-check.html" data-nav="tools">Website-Check</a>
+      <a href="webdesign.html" data-nav="webdesign">Webdesign</a>
+      <a href="ueber-mich.html" data-nav="about">Über mich</a>
+      <a class="nav-cta" href="kontakt.html" data-nav="contact">Lass uns sprechen</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn map-btn" type="button" data-map-open aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>
+        <span class="lbl">Menü</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Stationen dieser Seite"></nav>
+
+<!-- Weltkarte -->
+<div class="map" id="map" role="dialog" aria-modal="true" aria-labelledby="map-title" aria-hidden="true">
+  <div class="map-panel glass">
+    <div class="map-head">
+      <div>
+        <p class="eyebrow">Wohin soll die Reise gehen?</p>
+        <h2 id="map-title">Weltkarte</h2>
+      </div>
+      <button class="icon-btn map-close" type="button" data-map-close aria-label="Weltkarte schließen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="map-stage">
+      <svg class="map-svg map-svg--wide" viewBox="0 0 1000 520" aria-hidden="true" focusable="false">
+        <path class="map-land" d="M40,300 C60,220 140,190 210,210 C290,232 330,300 300,370 C270,440 150,470 90,430 C50,405 30,350 40,300Z"/>
+        <path class="map-land" d="M190,90 C240,50 340,60 360,120 C380,180 330,230 270,230 C210,230 160,140 190,90Z"/>
+        <path class="map-land" d="M380,250 C430,200 520,210 560,260 C600,310 570,400 500,430 C430,455 360,410 350,340 C345,300 355,270 380,250Z"/>
+        <path class="map-land" d="M610,70 C680,30 780,50 800,120 C820,190 770,250 700,250 C640,250 590,180 610,70Z"/>
+        <path class="map-land" d="M730,290 C790,260 890,280 910,340 C930,400 870,460 800,450 C740,440 690,330 730,290Z"/>
+        <path class="map-land" d="M850,80 C890,50 960,70 968,130 C975,190 925,220 885,195 C845,170 825,110 850,80Z"/>
+        <ellipse class="map-contour" cx="450" cy="335" rx="80" ry="62"/><ellipse class="map-contour" cx="450" cy="335" rx="46" ry="34"/>
+        <ellipse class="map-contour" cx="700" cy="150" rx="70" ry="54"/><ellipse class="map-contour" cx="150" cy="330" rx="86" ry="64"/>
+        <g class="map-compass" transform="translate(940 470)"><circle r="20"/><path d="M0-30V30M-30 0H30" stroke-linecap="round"/><path d="M0-20L5 0 0 20-5 0z" fill="#FF0098" stroke="none"/><text y="-36" text-anchor="middle">N</text></g>
+        <path id="map-path-wide" class="map-route" d="M90,374 C150,250 190,150 270,156 C360,162 390,330 470,333 C560,336 580,150 660,146 C740,142 720,340 790,343 C860,346 860,160 910,156"/>
+        <circle class="map-traveler" r="5"><animateMotion dur="18s" repeatCount="indefinite" path="M90,374 C150,250 190,150 270,156 C360,162 390,330 470,333 C560,336 580,150 660,146 C740,142 720,340 790,343 C860,346 860,160 910,156"/></circle>
+      </svg>
+      <svg class="map-svg map-svg--tall" viewBox="0 0 400 640" aria-hidden="true" focusable="false">
+        <ellipse class="map-land" cx="88" cy="51" rx="90" ry="46" transform="rotate(-6 88 51)"/><ellipse class="map-land" cx="296" cy="160" rx="92" ry="48" transform="rotate(8 296 160)"/>
+        <ellipse class="map-land" cx="88" cy="269" rx="92" ry="48" transform="rotate(-8 88 269)"/><ellipse class="map-land" cx="296" cy="378" rx="92" ry="48" transform="rotate(6 296 378)"/>
+        <ellipse class="map-land" cx="88" cy="493" rx="90" ry="48" transform="rotate(-6 88 493)"/><ellipse class="map-land" cx="296" cy="589" rx="92" ry="44" transform="rotate(8 296 589)"/>
+        <path class="map-route" d="M88,51 C200,51 296,90 296,160 C296,230 88,200 88,269 C88,338 296,310 296,378 C296,446 88,426 88,493 C88,560 296,530 296,589"/>
+        <circle class="map-traveler" r="5"><animateMotion dur="20s" repeatCount="indefinite" path="M88,51 C200,51 296,90 296,160 C296,230 88,200 88,269 C88,338 296,310 296,378 C296,446 88,426 88,493 C88,560 296,530 296,589"/></circle>
+      </svg>
+      <ul class="map-nodes">
+        <li><a class="map-node" href="index.html" data-nav="home" style="--x:9;--y:72;--tx:22;--ty:8"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="name">Start</span></a></li>
+        <li><a class="map-node" href="shop.html" data-nav="guides" style="--x:27;--y:30;--tx:74;--ty:25" aria-current="page"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3V4zM4 17a3 3 0 013-3h11"/></svg></span><span class="name">Guides</span></a></li>
+        <li><a class="map-node" href="website-check.html" data-nav="tools" style="--x:47;--y:64;--tx:22;--ty:42"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg></span><span class="name">Website-Check</span></a></li>
+        <li><a class="map-node" href="webdesign.html" data-nav="webdesign" style="--x:66;--y:28;--tx:74;--ty:59"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg></span><span class="name">Webdesign</span></a></li>
+        <li><a class="map-node" href="ueber-mich.html" data-nav="about" style="--x:79;--y:66;--tx:22;--ty:77"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span><span class="name">Über mich</span></a></li>
+        <li><a class="map-node" href="kontakt.html" data-nav="contact" style="--x:91;--y:30;--tx:74;--ty:92"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg></span><span class="name">Lass uns sprechen</span></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="stage">
+<main id="main">
+
+<section class="page-hero" id="business-gehirn" data-stop="Business-Gehirn" aria-labelledby="page-title">
+  <div class="wrap hero-split">
+    <div>
+      <p class="eyebrow" data-reveal>Digitale Helfer · Claude</p>
+      <h1 id="page-title" data-reveal>Claude soll dein Business <em>kennen.</em></h1>
+      <div class="plain" data-reveal>
+        <p>Du erklärst Claude zum zehnten Mal, wer du bist, was du anbietest und wie du klingst. Im nächsten Chat ist alles wieder weg, und die Texte klingen nach KI statt nach dir.</p>
+        <p>Mit deinem Business-Gehirn liegt alles Wichtige in einem Ordner auf deinem Computer. Claude liest ihn vor jeder Aufgabe, schreibt in deinem Ton und lernt aus deinen Korrekturen.</p>
+        <p><a class="btn btn-primary" href="#angebot">Die zwei Wege ansehen<span aria-hidden="true">→</span></a></p>
+        <p class="fine">Für Claude Code in der Claude-App. Programmieren musst du nicht.</p>
+      </div>
+      <nav class="tabs" aria-label="Bereiche" data-reveal>
+        <a href="shop.html">Website-Guides</a>
+        <a href="business-gehirn.html" aria-current="page">Business-Gehirn</a>
+        <a href="website-check.html">Website-Check &amp; Selbstcheck</a>
+        <a href="website-waechter.html">Website-Wächter</a>
+      </nav>
+    </div>
+    <div class="visual" data-parallax="0.08">
+      <img class="feather" src="assets/img/cover-business-gehirn.webp" alt="Cover des Guides „Dein Business-Gehirn für Claude“" width="900" height="900" data-reveal="scale">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="praxis" data-stop="Aus der Praxis" aria-labelledby="praxis-title" style="padding-top:clamp(24px,3vw,48px)">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>Aus meinem Alltag</p>
+      <h2 id="praxis-title" data-reveal>So arbeite ich <em>selbst</em></h2>
+    </div>
+    <div class="glass pad" data-reveal>
+      <p>Ich arbeite jeden Tag mit meinem eigenen Business-Gehirn. Darin stehen meine Angebote, meine Zielgruppe, meine Markenstimme und die Regeln, die ich Claude nach und nach beigebracht habe. Daraus entstehen meine Reels, meine Mails und meine Instagram-Beiträge.</p>
+      <p style="margin-top:12px">Ich lese alles und gebe es frei. Erklären muss ich aber kaum noch etwas. Genau diesen Aufbau bekommst du als Vorlage, ohne meine Inhalte und bereit für deine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="angebot" data-stop="Zwei Wege" aria-labelledby="angebot-title" style="padding-top:clamp(24px,3vw,48px)">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>Dein nächster Schritt</p>
+      <h2 id="angebot-title" data-reveal>Selber machen oder <em>einrichten lassen</em></h2>
+    </div>
+
+    <article class="shop-row glass" id="guide-4" data-stop="Guide 04" data-reveal>
+      <div class="shop-cover"><img src="assets/img/cover-business-gehirn.webp" alt="" width="900" height="900" loading="lazy"></div>
+      <div class="shop-info">
+        <p class="eyebrow">Guide 04 · PDF + Ordnervorlage</p>
+        <h2>Selber einrichten</h2>
+        <p class="lead">Die fertige Ordnervorlage und ein Guide, der dich in etwa einer Stunde durch die Einrichtung führt.</p>
+        <p class="audience" style="margin-top:12px">Mit Interview-Prompt, Markenstimme aus deinen echten Texten, Review Loop, Fokus-Plan, fünf Alltags-Prompts und Checkliste für deine erste Woche.</p>
+        <div class="buy"><p class="price"><span class="vh">Preis: </span>29 €</p><a class="btn btn-primary" href="https://payhip.com/b/YaF9v" target="_blank" rel="noopener">Jetzt kaufen<span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+
+    <article class="shop-row glass" id="einrichtung" data-stop="Einrichtung" data-reveal>
+      <div class="shop-cover"><img src="assets/img/business-gehirn-einrichtung.webp" alt="" width="900" height="900" loading="lazy"></div>
+      <div class="shop-info">
+        <p class="eyebrow">Gemeinsam im Video-Termin</p>
+        <h2>Einrichten lassen</h2>
+        <p class="lead">Wir richten dein Business-Gehirn zusammen ein. Am Ende ist dein Ordner gefüllt und du hast die ersten Aufgaben direkt mit Claude erledigt.</p>
+        <p class="audience" style="margin-top:12px">90 Minuten per Video, dazu ein Nachfrage-Termin von 30 Minuten nach zwei Wochen. Vorher schickst du mir deine Website und ein paar Texte, die nach dir klingen. Guide und Vorlage sind inklusive.</p>
+        <div class="buy"><p class="price"><span class="vh">Preis: </span>249 €</p><a class="btn btn-primary" href="mailto:hello@tikabi.de?subject=Business-Gehirn%20einrichten">Termin anfragen<span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+
+    <p class="hint" data-reveal>Für beide Wege brauchst du die Claude-App und ein bezahltes Claude-Abo, mit dem du Claude Code nutzen kannst. Das Abo läuft direkt über Anthropic und ist nicht im Preis enthalten.</p>
+  </div>
+</section>
+
+<section class="section" id="ablauf" data-stop="Ablauf" aria-labelledby="ablauf-title">
+  <div class="wrap flow">
+    <div class="flow-intro">
+      <p class="eyebrow" data-reveal>So geht es los</p>
+      <h2 id="ablauf-title" data-reveal>In einer Stunde <em>startklar.</em></h2>
+      <p class="lead" data-reveal>Danach wächst dein Business-Gehirn ganz nebenbei mit.</p>
+    </div>
+    <div class="route" data-route>
+      <ol class="route-list">
+        <li class="stop" data-reveal><span class="stop-node" aria-hidden="true">01</span><div class="stop-body glass"><h3>Ordner öffnen</h3><p>Du legst die Vorlage auf deinem Computer ab und öffnest sie in Claude Code.</p></div></li>
+        <li class="stop" data-reveal><span class="stop-node" aria-hidden="true">02</span><div class="stop-body glass"><h3>Interviewen lassen</h3><p>Claude stellt dir Fragen und trägt deine Antworten in die passenden Dateien ein.</p></div></li>
+        <li class="stop" data-reveal><span class="stop-node" aria-hidden="true">03</span><div class="stop-body glass"><h3>Deine Stimme finden</h3><p>Aus deinen echten Texten entsteht deine Markenstimme. Ein Testtext zeigt, ob es passt.</p></div></li>
+        <li class="stop" data-reveal><span class="stop-node" aria-hidden="true">04</span><div class="stop-body glass"><h3>Loslegen</h3><p>Beiträge, Mails und Wochenplanung, ohne jedes Mal alles neu zu erklären.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fragen" data-stop="Fragen" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="faq-intro">
+      <p class="eyebrow" data-reveal>Gut zu wissen</p>
+      <h2 id="faq-title" data-reveal>Vielleicht fragst du dich gerade&nbsp;…</h2>
+    </div>
+    <div class="faq-list glass" data-reveal>
+      <details name="faq" open><summary>Muss ich programmieren können?</summary><div class="answer"><p>Nein. Claude Code klingt technisch, du arbeitest aber ganz normal im Chat. Der Unterschied ist nur, dass Claude deinen Ordner lesen und Dateien darin ergänzen kann.</p></div></details>
+      <details name="faq"><summary>Welches Claude-Abo brauche ich?</summary><div class="answer"><p>Ein bezahltes Abo, mit dem du Claude Code in der Claude-App nutzen kannst. Welche Abos das sind, siehst du bei Anthropic. Die Angebote können sich ändern, deshalb nenne ich hier keinen Preis.</p></div></details>
+      <details name="faq"><summary>Was passiert mit meinen Daten?</summary><div class="answer"><p>Der Ordner liegt auf deinem Computer. Wenn du mit Claude arbeitest, werden die Inhalte, die Claude dafür liest, an Anthropic übertragen. Lege deshalb keine Passwörter und keine sensiblen Daten deiner Kundinnen in den Ordner. Im Guide steht, worauf du achten solltest.</p></div></details>
+      <details name="faq"><summary>Was ist der Unterschied zwischen Guide und Einrichtung?</summary><div class="answer"><p>Die Schritte sind dieselben. Mit dem Guide machst du sie selbst. Bei der Einrichtung machen wir sie zusammen, ich bereite deine Markenstimme aus deinen Texten vor und passe die Regeln an deinen Alltag an. Nach zwei Wochen schauen wir gemeinsam, was noch hakt.</p></div></details>
+      <details name="faq"><summary>Funktioniert das auch mit ChatGPT?</summary><div class="answer"><p>Vorlage und Guide sind für Claude Code gemacht. Die Idee mit dem Ordner lässt sich übertragen, die Anleitung Schritt für Schritt gilt aber nur für Claude.</p></div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="TIKABI, zur Startseite">TIKABI</a>
+        <p>Webdesign und digitale Helfer für selbstständige Frauen.</p>
+        <p class="tag">Dein Business. Dein nächster Schritt.</p>
+      </div>
+      <nav class="footer-col" aria-label="Entdecken">
+        <h4>Entdecken</h4>
+        <ul>
+          <li><a href="shop.html">Website-Guides</a></li>
+          <li><a href="website-check.html#website-check">Website-Check</a></li>
+          <li><a href="webdesign.html">Webdesign</a></li>
+          <li><a href="ratgeber.html">Ratgeber</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="TIKABI">
+        <h4>TIKABI</h4>
+        <ul>
+          <li><a href="ueber-mich.html">Über mich</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="mailto:hello@tikabi.de">hello@tikabi.de</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Soziale Netzwerke">
+        <h4>Bleiben wir in Kontakt</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/tikabiwebdesign/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://de.pinterest.com/TIKABIwebdesign/" target="_blank" rel="noopener">Pinterest</a></li>
+          <li><a href="https://wa.me/message/7QR7ZZN3UT7TO1" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </nav>
+    </div>
+    <nav class="footer-legal" aria-label="Rechtliche Links">
+      <h4>Rechtliche Links</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="agb.html">AGB</a></li>
+        <li><a href="widerruf.html">Widerrufsbelehrung</a></li>
+        <li><a href="rueckerstattung.html">Rückerstattung</a></li>
+        <li><a href="versand.html">Versandrichtlinien</a></li>
+      </ul>
+    </nav>
+    <p class="footer-end">© 2026&nbsp; TIKABI. Alle Rechte vorbehalten.</p>
+  </div>
+</footer>
+</div>
+
+<div class="sc-pop" id="sc-pop" role="dialog" aria-modal="false" aria-labelledby="sc-pop-title" hidden>
+  <button class="sc-pop-x" type="button" aria-label="Schließen" data-sc-close>&times;</button>
+  <img class="sc-pop-img" src="assets/img/avatar-check.webp" alt="" width="1400" height="933" loading="lazy">
+  <div class="sc-pop-body">
+    <p class="sc-pop-eyebrow">Kostenloser Selbstcheck</p>
+    <p class="sc-pop-title" id="sc-pop-title">Wo verliert deine Website <em>Besucherinnen?</em></p>
+    <p class="sc-pop-text">Finde es in 10 Minuten selbst heraus. Dazu bekommst du alle zwei Wochen einen Website-Tipp per Mail.</p>
+    <a class="btn btn-primary sc-pop-btn" href="https://a8ce94d8.sibforms.com/serve/MUIFAMRxt6hW4-R5pR_eJqsj4Au7INMet5BIVzZCZ40pJs6mEwC1Vq6puetsloJy-CzCuAokqlVdeOtS3jvt4oR1DHOogWoPa3aKhC1adrz_KSIVz1LhoxxIwuJ9n2V0x8lLSNRG7nx0IQ5RPg3mXRo3rjJ4cZvwv9AsQe_MxMp2N88vKEIb1-A3N_a09bE4xKbO64LujNH7ducF" target="_blank" rel="noopener" data-sc-go>Selbstcheck holen<span aria-hidden="true">→</span></a>
+    <p class="sc-pop-fine">Newsletter-Anmeldung. Jederzeit wieder abmeldbar.</p>
+  </div>
+</div>
+<script src="assets/tikabi.js" defer></script>
+</body>
+</html>
