@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lichtstunde · Fotografie für Selbstständige (Konzept)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nacht:#140E0D; --wand:#1E1514; --rot:#C7362B; --rot-hell:#FF6B57;
+  --papier:#F3EDE3; --tag:#FBF6EE; --tinte:#2A201E; --grau:#A89A92;
+  --holz:#B98A5E; --holz-dk:#7D5838;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nacht);color:var(--papier);font:17px/1.6 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+a{color:inherit}
+.hand{font-family:"Reenie Beanie",cursive}
+
+header{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(20,14,13,.72);backdrop-filter:blur(8px)}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--rot-hell);font-style:italic}
+.btn{display:inline-block;background:var(--papier);color:var(--tinte);text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700;font-size:16px}
+.btn.rot{background:var(--rot);color:#fff}
+header .btn{padding:8px 16px;font-size:15px}
+.konzept{position:fixed;left:12px;bottom:12px;z-index:50;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:6px 10px;border-radius:99px}
+.konzept a{color:#fff}
+@media (max-width:640px){.konzept{bottom:auto;top:64px}}
+
+/* Welt */
+#welt{position:relative;height:760vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;container-type:size;background:radial-gradient(ellipse at 50% 0%,#2A1B19 0%,var(--nacht) 70%)}
+.szene{position:absolute;inset:0;padding-top:60px}
+.rot{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:var(--rot,0);mix-blend-mode:multiply;background:radial-gradient(ellipse at 50% 8%,#ffb3a6 0%,#e0574a 35%,#8f2219 100%)}
+.schein{position:absolute;inset:0;pointer-events:none;z-index:6;background:radial-gradient(ellipse 60% 40% at 50% 6%,rgba(255,90,70,.35),transparent 70%)}
+.tageslicht{position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#FFF8E8 0%,var(--tag) 60%,#F3E6CF 100%);opacity:0}
+
+/* Lampe */
+.lampe{position:absolute;left:50%;top:60px;translate:-50% 0;z-index:7;width:min(22cqw,120px);aspect-ratio:2/1.1}
+.lampe .kabel{position:absolute;left:50%;top:-60px;width:2px;height:62px;background:#000;translate:-50% 0}
+.lampe .gehaeuse{position:absolute;inset:0;background:#0b0807;border-radius:8px 8px 40% 40%/8px 8px 60% 60%;box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.lampe .glas{position:absolute;left:12%;right:12%;bottom:8%;height:38%;border-radius:0 0 50% 50%/0 0 100% 100%;background:var(--rot);box-shadow:0 0 30px 12px rgba(255,60,40,.55)}
+
+/* Texte */
+.kopf{position:absolute;left:50%;translate:-50% 0;top:calc(60px + min(14cqh,110px));width:min(92cqw,900px);text-align:center;z-index:10}
+.kopf h1{font-size:clamp(30px,min(6.4cqw,6.2cqh),64px);margin:0;position:absolute;left:0;right:0;top:0;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.kopf h1 em{color:var(--rot-hell)}
+.tafel{position:absolute;left:50%;translate:-50% 0;bottom:max(3cqh,16px);width:min(92cqw,560px);z-index:10;background:rgba(18,12,11,.86);border:1px solid rgba(255,107,87,.35);border-radius:16px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.tafel .marke{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rot-hell);margin-bottom:6px}
+.tafel h2{font-size:clamp(24px,3.2cqh,34px);color:var(--papier)}
+.tafel p{margin:0;color:#DCCFC6;font-size:clamp(14px,1.9cqh,17px)}
+.tafel .preis{margin-top:8px;font-weight:700;color:var(--papier)}
+.tafel .stimme{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(19px,2.6cqh,24px);color:var(--papier);line-height:1.3}
+.tafel small{display:block;margin-top:6px;color:var(--grau);font-size:13px}
+
+/* Foto (Abzug) */
+.abzug{position:absolute;background:#FBF8F2;padding:0;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.abzug .bild{position:relative;margin:5.5% 5.5% 7%;aspect-ratio:4/5;background:#FBF8F2;overflow:hidden}
+.abzug .bild svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.abzug .notiz{position:absolute;left:0;right:0;bottom:-.1em;text-align:center;font-size:clamp(18px,2.6cqh,26px);color:#5a4a44;line-height:1}
+
+/* Szene 1: Entwicklerschale */
+.schale{position:absolute;left:50%;top:58%;translate:-50% -50%;width:min(88cqw,62cqh);aspect-ratio:1.32;z-index:2}
+.schale .wanne{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#3a2c2a,#140d0c);box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 6px #2a1f1d}
+.schale .bad{position:absolute;inset:6%;border-radius:12px;background:radial-gradient(ellipse at 40% 30%,#5b4743 0%,#2a1d1b 70%);overflow:hidden}
+.welle{position:absolute;left:-20%;right:-20%;height:30%;border-radius:50%;border-top:2px solid rgba(255,255,255,.12)}
+.schale .abzug{left:22%;top:9%;width:52%;rotate:-5deg;z-index:2}
+.zange{position:absolute;right:-4%;top:6%;width:9%;height:70%;rotate:18deg;z-index:3}
+.zange i{position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,#d8b98a,#b8925f);border-radius:6px}
+.zange i:last-child{right:0}
+
+/* Szene 2: Wäscheleine */
+.leine{position:absolute;left:0;top:calc(60px + 9cqh);height:2px;background:linear-gradient(90deg,#8a7a70,#c9b9ad,#8a7a70);z-index:2}
+.streifen{position:absolute;left:0;top:0;bottom:0;z-index:2}
+.streifen .abzug{top:calc(60px + 9cqh + 10px);width:min(46cqw,30cqh);transform-origin:50% -10px}
+.klammer{position:absolute;left:50%;top:-22px;width:16px;height:34px;translate:-50% 0;background:linear-gradient(90deg,var(--holz),#d7ae80);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.klammer::after{content:"";position:absolute;left:3px;right:3px;top:13px;height:5px;background:#777;border-radius:2px}
+
+/* Szene 3: Leuchttisch */
+.leuchttisch{position:absolute;left:50%;top:41%;translate:-50% -50%;width:min(94cqw,62cqh);aspect-ratio:1.25;border-radius:14px;background:linear-gradient(180deg,#fffdf6,#f2efe6);box-shadow:0 0 80px 20px rgba(255,250,235,.25),0 30px 60px rgba(0,0,0,.6);z-index:2}
+.bogen{position:absolute;inset:6% 5%;display:flex;flex-direction:column;justify-content:space-between}
+.film{position:relative;display:flex;gap:2.5%;padding:5.5% 3%;background:#16100f;border-radius:3px}
+.film::before,.film::after{content:"";position:absolute;left:2%;right:2%;height:6%;background:repeating-linear-gradient(90deg,#f5efe3 0 5px,transparent 5px 14px);opacity:.85}
+.film::before{top:1.8%}.film::after{bottom:1.8%}
+.film .feld{flex:1;aspect-ratio:4/5;overflow:hidden;background:#000}
+.film .feld svg{width:100%;height:100%;display:block}
+.kreis{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.lupe{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:4;box-shadow:0 0 0 8px #2b2b2b,0 0 0 11px #555,0 18px 40px rgba(0,0,0,.55);background:#fff}
+.lupe .innen{position:absolute;transform-origin:0 0}
+.lupe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),transparent 40%)}
+.randnotiz{position:absolute;font-size:clamp(22px,3.4cqh,34px);color:var(--rot);rotate:-6deg;z-index:3}
+
+/* Szene 4: Tür */
+.tuer-wand{position:absolute;inset:0;background:linear-gradient(180deg,#221817,#150f0e)}
+.rahmen{position:absolute;left:50%;bottom:7%;translate:-50% 0;width:min(46cqw,30cqh);height:min(92cqw,60cqh);perspective:900px;z-index:2}
+.rahmen .draussen{position:absolute;inset:0;background:linear-gradient(180deg,#FFF6E1,#F7DDB0 70%,#E8C891);box-shadow:0 0 0 10px #0d0908}
+.rahmen .sonne{position:absolute;left:58%;top:22%;width:26%;aspect-ratio:1;border-radius:50%;background:#FFD98A;box-shadow:0 0 60px 30px rgba(255,217,138,.6)}
+.blatt{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(90deg,#3b2a26,#2c1f1c);box-shadow:inset 0 0 0 3px #241817;border-radius:2px}
+.blatt .griff{position:absolute;right:9%;top:52%;width:6%;height:3%;background:#bfa070;border-radius:3px}
+.schild{position:absolute;left:12%;right:12%;top:22%;background:#f4ecdc;padding:10% 6%;rotate:-3deg;text-align:center;color:#3a2a26;line-height:1;font-size:clamp(20px,min(4.6cqw,3.4cqh),34px);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.schild::before{content:"";position:absolute;left:38%;top:-8px;width:24%;height:16px;background:rgba(255,255,255,.5)}
+.warnlampe{position:absolute;left:50%;bottom:calc(7% + min(92cqw,60cqh) + 18px);translate:-50% 0;z-index:2;background:#0b0807;color:#ffd5cc;font-size:12px;font-weight:700;letter-spacing:.18em;padding:8px 14px;border-radius:6px;text-transform:uppercase}
+.warnlampe b{color:var(--rot-hell);text-shadow:0 0 12px rgba(255,80,60,.9)}
+.ende{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(90cqw,560px);z-index:25;text-align:center;color:var(--tinte);opacity:0}
+.ende h2{font-size:clamp(32px,5.4cqh,54px)}
+.ende p{color:#5a4d48;margin:0 0 20px}
+.ende .btn{background:var(--tinte);color:var(--tag)}
+.ende .fuss{margin-top:26px;font-size:13px;color:#8a7c75}
+
+/* ohne Bewegung: alles untereinander */
+body.ruhig #welt{height:auto}
+body.ruhig .sticky{position:relative;height:auto;container-type:normal}
+body.ruhig .szene{position:relative;inset:auto;min-height:100vh}
+body.ruhig .rot,body.ruhig .schein,body.ruhig .tageslicht{display:none}
+body.ruhig .ende{opacity:1;position:relative;translate:none;left:auto;top:auto;margin:40px auto;color:var(--papier)}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">Licht<span>stunde</span></a>
+  <a class="btn" href="#kontakt" id="zumKontakt">Kennenlernen</a>
+</header>
+<div class="konzept">Konzept von <a href="/konzepte.html">TIKABI</a> · fiktive Kundin</div>
+
+<div id="welt">
+  <div class="sticky" id="buehne">
+
+    <!-- 1 Dunkelkammer -->
+    <section class="szene" id="s1">
+      <div class="kopf">
+        <h1 class="k1">Manche Bilder brauchen<br>einen <em>Moment</em>.</h1>
+        <h1 class="k2" style="opacity:0">Ich bin Mara und fotografiere<br>Selbstständige, wie sie <em>sind</em>.</h1>
+      </div>
+      <div class="schale">
+        <div class="wanne"></div>
+        <div class="bad"><div class="welle" style="top:20%"></div><div class="welle" style="top:55%"></div><div class="welle" style="top:85%"></div></div>
+        <div class="abzug" id="hauptbild"><div class="bild" data-foto="portrait"></div></div>
+        <div class="zange"><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- 2 Wäscheleine -->
+    <section class="szene" id="s2">
+      <div class="leine" id="leine"></div>
+      <div class="streifen" id="streifen">
+        <div class="abzug"><span class="klammer"></span><div class="bild" data-foto="portrait2"></div></div>
+        <div class="abzug"><span class="klammer"></span><div class="bild" data-foto="reportage"></div></div>
+        <div class="abzug"><span class="klammer"></span><div class="bild" data-foto="flatlay"></div></div>
+        <div class="abzug"><span class="klammer"></span><div class="bild" data-foto="kamera"></div></div>
+      </div>
+      <div class="tafel" data-i="0"><span class="marke">Angebot 1 · Porträt</span><h2>Porträt-Session</h2><p>Eine Stunde an einem Ort, der zu dir passt. Danach hast du 15 bearbeitete Bilder für Website und Social Media.</p><p class="preis">ab 390 €</p></div>
+      <div class="tafel" data-i="1"><span class="marke">Angebot 2 · Reportage</span><h2>Business-Reportage</h2><p>Ich begleite dich einen halben Tag bei der Arbeit. Echte Momente statt gestellter Posen.</p><p class="preis">ab 690 €</p></div>
+      <div class="tafel" data-i="2"><span class="marke">Angebot 3 · Abo</span><h2>Bilder-Abo</h2><p>Jedes Quartal neue Bilder, damit dein Auftritt mit dir mitwächst und nicht von vor fünf Jahren erzählt.</p><p class="preis">ab 129 € im Monat</p></div>
+      <div class="tafel" data-i="3"><span class="marke">Über mich</span><h2>Hallo, ich bin Mara.</h2><p>Ich war selbst jahrelang die, die auf Fotos die Augen zukneift. Deshalb nehme ich mir Zeit, bis du dich vor der Kamera wohlfühlst.</p></div>
+    </section>
+
+    <!-- 3 Leuchttisch -->
+    <section class="szene" id="s3">
+      <div class="leuchttisch" id="leuchttisch">
+        <div class="bogen" id="bogen"></div>
+        <span class="randnotiz hand" id="randnotiz">die hier!</span>
+        <div class="lupe" id="lupe"><div class="innen" id="lupeInnen"></div></div>
+      </div>
+      <div class="tafel" data-q="0"><span class="marke">Auswahl</span><p class="stimme">„Zum ersten Mal mag ich Fotos von mir.“</p><small>Beispielstimme, Coachin</small></div>
+      <div class="tafel" data-q="1"><span class="marke">Auswahl</span><p class="stimme">„Nach zehn Minuten hab ich vergessen, dass da eine Kamera ist.“</p><small>Beispielstimme, Heilpraktikerin</small></div>
+    </section>
+
+    <!-- 4 Tür -->
+    <section class="szene" id="s4">
+      <div class="tuer-wand"></div>
+      <div class="warnlampe"><b>●</b> Bilder in Entwicklung</div>
+      <div class="rahmen">
+        <div class="draussen"><div class="sonne"></div></div>
+        <div class="blatt" id="blatt"><div class="schild hand">Bitte nicht öffnen.<br>Hier entstehen gerade deine Bilder.</div><div class="griff"></div></div>
+      </div>
+    </section>
+
+        <div class="schein" id="schein"></div>
+    <div class="lampe" id="lampe"><span class="kabel"></span><span class="gehaeuse"></span><span class="glas" id="glas"></span></div>
+    <div class="tageslicht" id="tageslicht"></div>
+
+    <div class="ende" id="kontakt">
+      <h2>Bereit für Bilder,<br>die nach dir aussehen?</h2>
+      <p>Im Kennenlerngespräch finden wir heraus, welche Bilder du wirklich brauchst. 20 Minuten, per Video.</p>
+      <a class="btn" href="#">Kennenlernen buchen</a>
+      <div class="fuss">Lichtstunde · Mara Lenz (fiktiv) · Impressum · Datenschutz</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---------- Fotos als Illustrationen ---------- */
+  function person(o){
+    const s=o.skin||'#E9C3A6', h=o.hair||'#3B2A22', t=o.top||'#7B8F86';
+    const lang=o.lang!==false, dutt=o.dutt;
+    return `
+    <path d="M60 520 C70 410 130 368 200 368 C270 368 330 410 340 520 Z" fill="${t}"/>
+    <path d="M150 380 Q200 420 250 380" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="6"/>
+    <rect x="181" y="300" width="38" height="78" rx="18" fill="${o.skin2||'#D9AE90'}"/>
+    ${lang?`<path d="M122 232 C116 140 160 104 200 104 C245 104 286 140 280 232 C286 300 272 362 252 384 L148 384 C128 362 114 300 122 232Z" fill="${h}"/>`:''}
+    ${dutt?`<circle cx="200" cy="112" r="34" fill="${h}"/>`:''}
+    <ellipse cx="200" cy="228" rx="62" ry="78" fill="${s}"/>
+    <path d="M136 214 C138 152 172 128 205 130 C242 132 266 160 264 212 C244 178 202 166 170 182 C154 190 143 202 136 214Z" fill="${h}"/>
+    <path d="M168 230 q10 -7 20 0 M212 230 q10 -7 20 0" stroke="#5a3d31" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M180 266 Q200 282 220 266" stroke="#9c5a48" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="140" cy="250" r="5" fill="#E8C66A"/><circle cx="260" cy="250" r="5" fill="#E8C66A"/>`;
+  }
+  const svg=(inner,bg1,bg2,id)=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient></defs><rect width="400" height="500" fill="url(#${id})"/>${inner}</svg>`;
+  let nr=0;
+  const FOTOS={
+    portrait:()=>svg(`<rect x="250" y="40" width="110" height="170" rx="6" fill="rgba(255,255,255,.28)"/><path d="M40 500 L40 300 Q70 250 100 300 L100 500Z" fill="#8FA58A" opacity=".55"/>`+person({}),'#D8CBB8','#B9A58C','g'+(nr++)),
+    portrait2:()=>svg(`<circle cx="320" cy="110" r="60" fill="rgba(255,255,255,.25)"/>`+person({hair:'#8A5A3B',top:'#C98B6B',skin:'#F0CDB4',skin2:'#E2B699'}),'#C9D4D0','#9FB1AD','g'+(nr++)),
+    reportage:()=>svg(`<rect x="30" y="40" width="130" height="200" rx="4" fill="rgba(255,255,255,.35)"/><line x1="95" y1="40" x2="95" y2="240" stroke="rgba(0,0,0,.1)" stroke-width="4"/>
+      <g transform="translate(40 30) scale(.8)">${person({hair:'#2E2420',top:'#B4544A'})}</g>
+      <rect x="0" y="400" width="400" height="100" fill="#A27A55"/><rect x="0" y="396" width="400" height="10" fill="#8B6646"/>
+      <path d="M120 400 L150 318 L290 318 L270 400Z" fill="#CFCFCF"/><circle cx="214" cy="358" r="7" fill="#fff"/>
+      <rect x="300" y="360" width="34" height="40" rx="5" fill="#F3EDE3"/><path d="M334 370 q16 10 0 22" stroke="#F3EDE3" stroke-width="6" fill="none"/>
+      <rect x="40" y="350" width="40" height="50" rx="4" fill="#6E8A6A"/><circle cx="60" cy="335" r="26" fill="#7FA07A"/>`,'#E9DCC8','#D2BFA4','g'+(nr++)),
+    flatlay:()=>svg(`<rect x="50" y="70" width="170" height="230" rx="6" fill="#F7F2E8" transform="rotate(-8 135 185)"/><g stroke="#cbbfae" stroke-width="5" transform="rotate(-8 135 185)"><line x1="80" y1="120" x2="190" y2="120"/><line x1="80" y1="150" x2="190" y2="150"/><line x1="80" y1="180" x2="160" y2="180"/></g>
+      <circle cx="295" cy="150" r="52" fill="#EFE8DC"/><circle cx="295" cy="150" r="38" fill="#6B4632"/><circle cx="282" cy="138" r="8" fill="rgba(255,255,255,.35)"/>
+      <rect x="230" y="300" width="110" height="160" rx="16" fill="#2F2A28"/><rect x="240" y="312" width="90" height="136" rx="8" fill="#C9D4D0"/>
+      <g transform="translate(110 390)">${[0,72,144,216,288].map(a=>`<ellipse rx="18" ry="34" fill="#E7A9A0" transform="rotate(${a}) translate(0 -26)"/>`).join('')}<circle r="16" fill="#E8C66A"/></g>
+      <rect x="40" y="320" width="120" height="10" rx="5" fill="#D9A441" transform="rotate(28 100 325)"/>`,'#E6DED2','#D6CCBE','g'+(nr++)),
+    kamera:()=>svg(`<rect x="270" y="50" width="100" height="160" rx="6" fill="rgba(255,255,255,.25)"/>`+person({hair:'#5B3A2B',top:'#2F3B45',lang:false,dutt:true})+
+      `<rect x="118" y="186" width="164" height="104" rx="14" fill="#1C1C1C"/><rect x="140" y="172" width="44" height="20" rx="4" fill="#1C1C1C"/><circle cx="200" cy="238" r="40" fill="#2E2E2E" stroke="#555" stroke-width="6"/><circle cx="200" cy="238" r="22" fill="#3d4f66"/><circle cx="192" cy="230" r="7" fill="rgba(255,255,255,.5)"/>
+      <ellipse cx="112" cy="250" rx="22" ry="34" fill="#E9C3A6"/><ellipse cx="288" cy="250" rx="22" ry="34" fill="#E9C3A6"/>`,'#D7C7C2','#B4A19A','g'+(nr++)),
+  };
+  const mini=(i)=>{const bg=[['#D8CBB8','#B9A58C'],['#C9D4D0','#9FB1AD'],['#E3CFC6','#C4A79B'],['#D4D7C3','#B3B79A']][i%4];
+    const hair=['#3B2A22','#8A5A3B','#2E2420','#B07A4E'][(i*3)%4];const top=['#7B8F86','#C98B6B','#B4544A','#6C7A99'][(i+1)%4];
+    return svg(person({hair,top,lang:i%3!==1,dutt:i%3===1}),bg[0],bg[1],'m'+(nr++));};
+  document.querySelectorAll('[data-foto]').forEach(el=>el.innerHTML=FOTOS[el.dataset.foto]());
+
+  // Kontaktbogen
+  const bogen=document.getElementById('bogen');
+  let html='';for(let r=0;r<3;r++){html+='<div class="film">';for(let c=0;c<4;c++)html+=`<div class="feld">${mini(r*4+c)}</div>`;html+='</div>';}
+  bogen.innerHTML=html;
+  const tisch=document.getElementById('leuchttisch');
+  const kreisSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');kreisSvg.setAttribute('class','kreis');
+  kreisSvg.innerHTML='<ellipse id="kreisEl" fill="none" stroke="#C7362B" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>';
+  tisch.appendChild(kreisSvg);
+  const lupeInnen=document.getElementById('lupeInnen');
+
+  /* ---------- Zeitleiste ---------- */
+  const welt=document.getElementById('welt');
+  const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ruhig) document.body.classList.add('ruhig');
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const mix=(a,b,k)=>a+(b-a)*k;
+  const ENDE=12.6; window.__ENDE=ENDE;
+  const $=id=>document.getElementById(id);
+  const s1=$('s1'),s2=$('s2'),s3=$('s3'),s4=$('s4');
+  const k1=document.querySelector('.k1'),k2=document.querySelector('.k2');
+  const haupt=$('hauptbild').querySelector('.bild svg');
+  const wellen=[...document.querySelectorAll('.welle')];
+  const streifen=$('streifen'),leine=$('leine');
+  const abzuege=[...streifen.querySelectorAll('.abzug')];
+  const tafelnLeine=[...s2.querySelectorAll('.tafel')], tafelnTisch=[...s3.querySelectorAll('.tafel')];
+  const ZENTREN=[3.7,5.0,6.3,7.6];
+  const getoent=[['.schale',1],['.leine',1],['#streifen',1],['#leuchttisch',.55],['.rahmen',.8],['.tuer-wand',1]].map(([q,f])=>[document.querySelector(q),f]);
+
+  function entwickeln(svgEl,d){ // 0 = weißes Papier, 1 = fertig
+    svgEl.style.opacity=clamp(d*1.15);
+    svgEl.style.filter=`blur(${(1-d)*5}px) contrast(${mix(.4,1,d)}) brightness(${mix(1.5,1,d)}) sepia(${mix(.5,.1,d)})`;
+  }
+  function zeige(el,v){el.style.opacity=v;el.style.visibility=v<=0.001?'hidden':'visible';}
+
+  function zeichne(u){
+    // Rotlicht
+    const an=ease(clamp(u/0.5));
+    const tag=ease(clamp((u-11.3)/0.6));
+    $('glas').style.opacity=mix(.15,1,an);
+    const r=mix(.25,1,an)*(1-tag);
+    getoent.forEach(([el,f])=>{const k=r*f;el.style.filter=`sepia(${k}) saturate(${1+k*2.6}) hue-rotate(${-k*48}deg) brightness(${1-k*.22})`;});
+    $('schein').style.opacity=an*(1-tag);
+    $('tageslicht').style.opacity=tag*.97;
+    zeige($('kontakt'),clamp((u-11.6)/0.4));
+    $('kontakt').style.translate=`-50% calc(-50% + ${(1-clamp((u-11.6)/0.4))*20}px)`;
+    $('lampe').style.opacity=1-clamp((u-2.4)/0.4)+clamp((u-10.2)/0.4)*(1-tag);
+
+    // Szene 1
+    const raus1=ease(clamp((u-2.4)/0.7));
+    zeige(s1,1-raus1);
+    s1.style.transform=`translateY(${-raus1*30}%) scale(${1-raus1*.1})`;
+    const d=clamp((u-0.5)/1.7);
+    entwickeln(haupt,ease(d));
+    wellen.forEach((w,i)=>w.style.transform=`translateX(${Math.sin(u*2+i*1.7)*8}%) scaleY(${1+Math.sin(u*3+i)*.2})`);
+    const kw=clamp((u-1.7)/0.35);
+    k1.style.opacity=1-kw;k2.style.opacity=kw;
+
+    // Szene 2
+    const rein2=ease(clamp((u-2.6)/0.7)), raus2=ease(clamp((u-8.2)/0.6));
+    zeige(s2,rein2*(1-raus2));
+    s2.style.transform=`translateY(${(1-rein2)*40 - raus2*30}%)`;
+    const W=innerWidth, w=abzuege[0].offsetWidth, gap=w*1.75;
+    let pos=0;
+    for(let i=0;i<ZENTREN.length;i++){
+      if(u>=ZENTREN[i]+0.35){ const n=ZENTREN[i+1]; pos= n? i+ease(clamp((u-(ZENTREN[i]+0.35))/(n-0.35-(ZENTREN[i]+0.35)))) : i; }
+    }
+    const breite=gap*(abzuege.length-1)+W;
+    streifen.style.width=breite+'px';
+    leine.style.width=(breite+2*W)+'px';
+    const x=W/2 - w/2 - pos*gap;
+    streifen.style.transform=`translateX(${x}px)`;leine.style.transform=`translateX(${x-W}px)`;
+    abzuege.forEach((a,i)=>{
+      a.style.left=(i*gap)+'px';
+      const nah=1-clamp(Math.abs(pos-i)/1.0);
+      entwickeln(a.querySelector('svg'),ease(clamp((u-(ZENTREN[i]-1.0))/0.9)));
+      a.style.rotate=(Math.sin(u*2.2+i*1.3)*2.5*(1-nah*.6))+'deg';
+      a.style.scale=mix(.86,1,nah);
+    });
+    tafelnLeine.forEach((t,i)=>{const v=clamp(1-Math.abs(u-(ZENTREN[i]+0.05))/0.55)*1.6;const s=clamp(v)*(1-raus2);zeige(t,s);t.style.translate=`-50% ${(1-clamp(v))*20}px`;});
+
+    // Szene 3
+    const rein3=ease(clamp((u-8.4)/0.6)), raus3=ease(clamp((u-10.2)/0.5));
+    zeige(s3,rein3*(1-raus3));
+    s3.style.transform=`translateY(${(1-rein3)*40 - raus3*20}%) scale(${1+raus3*.15})`;
+    if(rein3>0 && raus3<1) leuchttisch(u);
+    tafelnTisch.forEach((t,i)=>{const a=8.9+i*0.65;const v=clamp((u-a)/0.25)*(i===0?1-clamp((u-(a+0.6))/0.2):1)*(1-raus3);zeige(t,v);});
+
+    // Szene 4
+    const rein4=ease(clamp((u-10.3)/0.5));
+    zeige(s4,rein4);
+    s4.style.transform=`scale(${mix(1.15,1,rein4)})`;
+    const auf=ease(clamp((u-10.9)/0.7));
+    $('blatt').style.transform=`rotateY(${-auf*82}deg)`;
+    const nah4=ease(clamp((u-11.1)/0.9));
+    document.querySelector('.rahmen').style.transform=`scale(${1+nah4*2.6})`;
+    document.querySelector('.rahmen').style.transformOrigin='50% 55%';
+  }
+
+  function leuchttisch(u){
+    const t=tisch.getBoundingClientRect();
+    const felder=[...bogen.querySelectorAll('.feld')];
+    const ziel=felder[6], zr=ziel.getBoundingClientRect();
+    // Kreis um Feld 6
+    const k=document.getElementById('kreisEl');
+    const cx=zr.left-t.left+zr.width/2, cy=zr.top-t.top+zr.height/2;
+    k.setAttribute('cx',cx);k.setAttribute('cy',cy);k.setAttribute('rx',zr.width*.78);k.setAttribute('ry',zr.height*.68);
+    k.style.strokeDashoffset=1-ease(clamp((u-9.6)/0.4));
+    const notiz=$('randnotiz');notiz.style.left=(cx+zr.width*.55)+'px';notiz.style.top=(cy-zr.height*.95)+'px';notiz.style.opacity=clamp((u-9.9)/0.2);
+    // Lupe wandert über Feld 1 -> 4 -> 6
+    const pfad=[felder[1],felder[4],felder[6]].map(f=>{const r=f.getBoundingClientRect();return [r.left-t.left+r.width/2,r.top-t.top+r.height/2];});
+    const p=clamp((u-8.7)/1.0);
+    const seg=p<0.5?0:1, q=ease(p<0.5?p*2:(p-0.5)*2);
+    const lx=mix(pfad[seg][0],pfad[seg+1][0],q), ly=mix(pfad[seg][1],pfad[seg+1][1],q);
+    const lupe=$('lupe'), L=lupe.offsetWidth, Z=2.1;
+    lupe.style.left=(lx-L/2)+'px';lupe.style.top=(ly-L/2)+'px';
+    if(!lupeInnen.firstChild){lupeInnen.appendChild(bogen.cloneNode(true));lupeInnen.firstChild.removeAttribute('id');}
+    const b=bogen.getBoundingClientRect();
+    lupeInnen.style.width=b.width+'px';lupeInnen.style.height=b.height+'px';
+    lupeInnen.firstChild.style.inset='0';
+    lupeInnen.style.transform=`translate(${L/2 - (lx-(b.left-t.left))*Z}px,${L/2 - (ly-(b.top-t.top))*Z}px) scale(${Z})`;
+    lupe.style.opacity=1-clamp((u-9.55)/0.25);
+  }
+
+  function scroll(){
+    if(ruhig){document.querySelectorAll('.bild svg').forEach(s=>entwickeln(s,1));return;}
+    const r=welt.getBoundingClientRect();
+    zeichne(clamp(-r.top/(welt.offsetHeight-innerHeight))*ENDE);
+  }
+  if(!ruhig) welt.style.height=(ENDE*55+100)+'vh';
+  window.__gehe=u=>{scrollTo(0,welt.offsetTop+(welt.offsetHeight-innerHeight)*u/ENDE);zeichne(u);return 1};
+  $('zumKontakt').addEventListener('click',e=>{if(ruhig)return;e.preventDefault();scrollTo({top:welt.offsetTop+welt.offsetHeight-innerHeight-2,behavior:'smooth'});});
+  addEventListener('scroll',()=>requestAnimationFrame(scroll),{passive:true});
+  addEventListener('resize',scroll);
+  document.fonts&&document.fonts.ready.then(scroll);
+  scroll();
+})();
+</script>
+<script>/* Vorschau-Sprung: #u=5 springt an Stelle 5 der Zeitleiste */
+if(location.hash.startsWith('#u='))addEventListener('load',()=>setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';const w=document.getElementById('welt');const u=parseFloat(location.hash.slice(3));scrollTo(0,w.offsetTop+(w.offsetHeight-innerHeight)*u/(window.__ENDE||13.6))},300));</script>
+</body>
+</html>

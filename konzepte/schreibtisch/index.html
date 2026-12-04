@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordnungssache · Virtuelle Assistenz (Konzept)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#F4EEE4; --paper:#FFFDF8; --ink:#1F2A2E; --muted:#5D6A6E;
+  --sage:#7E9C86; --sage-dk:#4F6B57; --terra:#C8643B; --desk:#C9A47E; --desk-dk:#A9835D;
+  --pink:#F6B8C8; --yellow:#F7E08A; --mint:#BFE3C9;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+a{color:inherit}
+.konzept{position:fixed;left:12px;bottom:12px;z-index:50;background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;border-radius:99px;opacity:.85}
+.konzept a{color:#fff}
+
+/* Kopfzeile */
+header{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:color-mix(in srgb,var(--sand) 85%,transparent);backdrop-filter:blur(8px)}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none}
+.logo span{color:var(--terra)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:12px 20px;border-radius:99px;font-weight:500}
+.btn.light{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+header .btn{padding:9px 16px;font-size:15px}
+
+/* Schreibtisch-Bühne */
+.buehne{height:340vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 16px 20px;overflow:hidden}
+.titel{position:relative;font-size:clamp(24px,4vw,44px);height:2.4em;width:100%;max-width:1000px;text-align:center;margin-bottom:14px}
+.titel h1{position:absolute;inset:0;font-size:1em;margin:0}
+.titel h1 em{font-style:normal;color:var(--terra)}
+.titel .t2 em{color:var(--sage-dk)}
+.tisch{position:relative;width:min(100%,980px,calc((100vh - 250px)*1.6));aspect-ratio:16/10;container-type:inline-size;border-radius:22px;
+  background:
+    repeating-linear-gradient(92deg,rgba(0,0,0,.035) 0 2px,transparent 2px 9px),
+    radial-gradient(120% 90% at 30% 20%,#d9b892,var(--desk) 55%,var(--desk-dk));
+  box-shadow:0 30px 60px -25px rgba(60,40,20,.45),inset 0 -6px 0 rgba(0,0,0,.08)}
+@media (max-width:640px){.tisch{aspect-ratio:4/5;width:min(100%,calc((100svh - 250px)*.8))}}
+.ding{position:absolute;left:0;top:0;transform-origin:center;will-change:transform}
+.ding>*{transform:translate(-50%,-50%)}
+.schatten{filter:drop-shadow(0 6px 8px rgba(60,35,10,.28))}
+
+/* Gegenstände */
+.laptop{width:34cqw}
+.laptop .deckel{background:#2B3438;border-radius:1.4cqw 1.4cqw .4cqw .4cqw;padding:1.2cqw;aspect-ratio:16/10}
+.laptop .screen{height:100%;border-radius:.6cqw;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.9cqw;text-align:center;position:relative;overflow:hidden}
+.laptop .screen b{font-size:3.4cqw;display:block;font-family:Fraunces,serif}
+.laptop .s1,.laptop .s2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.laptop .s1 b{color:#C0392B}
+.laptop .s2 b{color:var(--sage-dk)}
+.laptop .basis{height:1.4cqw;background:#9AA4A8;border-radius:0 0 1.2cqw 1.2cqw;margin:0 -2cqw}
+.blatt{width:15cqw;aspect-ratio:1/1.35;background:var(--paper);border-radius:.4cqw;padding:1.6cqw 1.4cqw;
+  background-image:repeating-linear-gradient(#fff0 0 1.55cqw,#d8dde0 1.55cqw 1.7cqw);background-clip:content-box}
+.blatt i{display:block;font-style:normal;font-family:Caveat,cursive;font-size:2.2cqw;color:var(--terra);margin-top:-.6cqw}
+.zettel{width:9cqw;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Caveat,cursive;font-size:2.1cqw;line-height:1.05;padding:.6cqw}
+.zettel.p{background:var(--pink)} .zettel.y{background:var(--yellow)} .zettel.g{background:var(--mint)}
+.tasse{width:8.5cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#5b3a24 0 52%,#f8f4ee 53% 70%,#e7ded2 71%)}
+.tasse::after{content:"";position:absolute;right:-1.8cqw;top:2.8cqw;width:2.6cqw;height:2.6cqw;border:.8cqw solid #efe7dc;border-radius:50%;}
+.stift{width:14cqw;height:1.3cqw;border-radius:1cqw;background:linear-gradient(90deg,var(--ink) 0 12%,var(--terra) 12% 88%,#f1d5b3 88%)}
+.klammer{width:3.2cqw;height:1.3cqw;border:.35cqw solid #8a979c;border-radius:1cqw}
+.kalender{width:12cqw;aspect-ratio:1/1.1;background:var(--paper);border-radius:.6cqw;overflow:hidden;text-align:center}
+.kalender div{background:var(--terra);color:#fff;font-size:1.6cqw;padding:.5cqw 0}
+.kalender b{display:block;font-family:Fraunces,serif;font-size:5cqw;line-height:1.3}
+.knull{width:5cqw;aspect-ratio:1;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 35% 35%,#fff,#d9d4cb)}
+.ablage{width:13cqw;height:5cqw;border-radius:.8cqw;background:var(--sage);box-shadow:inset 0 .6cqw 0 rgba(255,255,255,.25)}
+.pflanze{width:9cqw;aspect-ratio:1;position:relative}
+.pflanze::before{content:"";position:absolute;left:25%;right:25%;bottom:0;height:42%;background:var(--terra);border-radius:0 0 1.2cqw 1.2cqw}
+.pflanze::after{content:"";position:absolute;left:10%;right:10%;top:0;height:64%;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 30% 40%,#9cc19f,var(--sage-dk))}
+.hinweis{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* ===== Räume ===== */
+.welt{position:relative}
+.schreibtischebene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 16px 20px}
+.raum{position:absolute;inset:0;container-type:size;overflow:hidden;opacity:0;pointer-events:none;transform-origin:var(--ox) var(--oy)}
+.raum.aktiv{pointer-events:auto}
+.wand{position:absolute;inset:0 0 24% 0;background:var(--w)}
+.wand::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.4cqh;background:rgba(0,0,0,.08)}
+.boden{position:absolute;left:0;right:0;bottom:0;height:24%;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9cqw),var(--b,#C9A47E)}
+.tuer{position:absolute;bottom:24%;width:12cqw;height:44cqh;background:var(--naechster);border:1.1cqw solid #fffaf2;border-bottom:none;box-shadow:0 0 0 .3cqw rgba(0,0,0,.08)}
+.tuer::before{content:"";position:absolute;inset:0;background:var(--blatt,#E9DCC8);transform-origin:left center;transform:perspective(60cqw) rotateY(-72deg);box-shadow:inset -.4cqw 0 0 rgba(0,0,0,.08)}
+.tuer::after{content:"";position:absolute;left:62%;top:52%;width:1cqw;height:1cqw;border-radius:50%;background:#B58A3C;transform:perspective(60cqw) rotateY(-72deg)}
+.tuer span{position:absolute;left:0;right:0;top:-5cqh;text-align:center;font:600 1.6cqh "DM Sans";letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.45)}
+.tafel{position:absolute;top:50%;transform:translateY(-50%);width:min(440px,36%);background:var(--paper);border-radius:22px;padding:28px 30px;box-shadow:0 30px 60px -30px rgba(40,30,20,.45)}
+.tafel h2{font-size:clamp(24px,2.6vw,34px)}
+.tafel p{color:var(--muted);margin:.4em 0}
+.tafel ul{padding-left:1.1em;margin:.6em 0;color:var(--muted)}
+.tafel .btn{margin-top:12px}
+.schild{display:inline-block;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;margin-bottom:12px}
+
+/* Raum 1 Poststelle */
+.regal{position:absolute;bottom:24%;display:grid;gap:.8cqw;padding:.9cqw;background:#9C7652;border-radius:.6cqw;box-shadow:0 1cqh 2cqh -1cqh rgba(0,0,0,.4)}
+.post{left:6cqw;width:28cqw;height:52cqh;grid-template-columns:repeat(4,1fr)}
+.fach{background:#7D5C3E;border-radius:.3cqw;position:relative;overflow:hidden}
+.fach i{position:absolute;left:12%;right:12%;bottom:0;height:60%;background:#fff;border-radius:.2cqw .2cqw 0 0;box-shadow:0 -.5cqh 0 #f3ebe0,0 -1cqh 0 #fff}
+.fach:nth-child(3n) i{height:35%} .fach:nth-child(5n) i{background:var(--pink)} .fach:nth-child(7n) i{background:var(--yellow)}
+.pinn{position:absolute;left:8cqw;top:6cqh;width:24cqw;height:15cqh;background:#C9A06E;border:.7cqw solid #8C6A48;border-radius:.4cqw}
+.pinn b{position:absolute;width:5cqw;height:5cqw;background:var(--yellow);font:600 1.3cqw Caveat;display:grid;place-items:center;transform:rotate(-4deg)}
+
+/* Raum 2 Archiv */
+.archiv{right:6cqw;width:34cqw;height:56cqh;grid-template-rows:repeat(3,1fr);grid-template-columns:1fr}
+.reihe{display:flex;gap:.5cqw;align-items:flex-end;padding:0 .4cqw;border-bottom:.8cqh solid #7D5C3E}
+.ordner{flex:1;height:88%;border-radius:.3cqw .3cqw 0 0;background:var(--c);position:relative}
+.ordner::after{content:attr(data-t);position:absolute;left:50%;translate:-50% 0;top:8%;bottom:30%;writing-mode:vertical-rl;rotate:180deg;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 min(1cqw,2.2cqh) "DM Sans";line-height:1.5;color:rgba(0,0,0,.6);background:#fffdf6;padding:.4cqh .15cqw;border-radius:.2cqw;text-align:center}
+.ordner::before{content:"";position:absolute;left:50%;bottom:14%;width:1.2cqw;height:1.2cqw;border-radius:50%;border:.3cqw solid rgba(0,0,0,.25);transform:translateX(-50%)}
+
+/* Raum 3 Sprechzimmer */
+.sessel{position:absolute;left:7cqw;bottom:20%;width:22cqw;height:30cqh}
+.sessel::before{content:"";position:absolute;left:8%;right:8%;top:0;height:70%;border-radius:4cqw 4cqw 1cqw 1cqw;background:var(--terra)}
+.sessel::after{content:"";position:absolute;left:0;right:0;bottom:12%;height:38%;border-radius:2cqw;background:#B4552F;box-shadow:0 2cqh 0 -1.4cqh #5a3a28}
+.tischchen{position:absolute;left:31cqw;bottom:24%;width:8cqw;height:16cqh;border-top:1.2cqh solid #7D5C3E}
+.tischchen::before{content:"";position:absolute;left:45%;top:0;width:10%;height:100%;background:#7D5C3E}
+.telefon{position:absolute;left:32.5cqw;bottom:calc(24% + 16cqh);width:5cqw;height:3.4cqh;background:var(--ink);border-radius:1cqw 1cqw .3cqw .3cqw}
+.blase{position:absolute;background:#fff;border-radius:2cqw;padding:1.2cqh 1.6cqw;font:600 1.4cqw "DM Sans";box-shadow:0 1cqh 2cqh -1cqh rgba(0,0,0,.25);white-space:nowrap}
+.blase::after{content:"";position:absolute;left:18%;bottom:-1.2cqh;border:1.2cqh solid transparent;border-top-color:#fff;border-bottom:0}
+
+/* Raum 4 Flur */
+.tuer.n{width:11cqw;height:40cqh}
+.tuer.n b{position:absolute;z-index:2;left:50%;top:22%;transform:translateX(-50%);width:5.4cqw;height:5.4cqw;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 2.6cqw Fraunces}
+.tuer.n em{position:absolute;z-index:2;left:-2cqw;right:-2cqw;bottom:-6.5cqh;text-align:center;font:600 1.4cqw "DM Sans";font-style:normal;color:var(--ink)}
+.laeufer{position:absolute;left:4cqw;width:58cqw;bottom:6%;height:10%;background:repeating-linear-gradient(90deg,var(--terra) 0 3cqw,#d97f57 3cqw 6cqw);border-radius:1cqw;opacity:.85}
+
+/* Raum 5 Janas Zimmer */
+.fenster{position:absolute;left:7cqw;top:10cqh;width:22cqw;height:36cqh;background:linear-gradient(#bfe0f0,#eaf6fb);border:1cqw solid #fffaf2;box-shadow:0 0 0 .3cqw rgba(0,0,0,.08)}
+.fenster::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:.8cqw;background:#fffaf2;transform:translateX(-50%)}
+.fenster::after{content:"";position:absolute;left:0;right:0;top:50%;height:.8cqw;background:#fffaf2}
+.bild{position:absolute;background:#fffdf8;border:.8cqw solid #8C6A48;display:grid;place-items:center;font-family:Fraunces,serif;color:#fff}
+.bild.portrait{left:34cqw;top:12cqh;width:12cqw;height:17cqh}
+.bild.portrait::before{content:"JB";display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(160deg,var(--sage),var(--sage-dk));font-size:3.4cqw}
+.topf{position:absolute;left:10cqw;bottom:24%;width:8cqw;height:9cqh;background:var(--terra);border-radius:0 0 1.4cqw 1.4cqw}
+.topf::before{content:"";position:absolute;left:-3cqw;right:-3cqw;bottom:100%;height:20cqh;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 35% 40%,#9cc19f,var(--sage-dk))}
+
+/* Raum 6 Feierabend */
+.himmel{position:absolute;inset:0;background:linear-gradient(#F4B183 0%,#F7D3A6 45%,#FBE8CC 70%)}
+.sonne{position:absolute;left:62cqw;top:38cqh;width:16cqw;height:16cqw;border-radius:50%;background:radial-gradient(circle,#FFE6A8,#F6A96B 70%,transparent 71%)}
+.huegel{position:absolute;left:-10%;right:-10%;bottom:0;height:34%;border-radius:50% 50% 0 0;background:var(--sage)}
+.huegel.zwei{bottom:-6%;height:30%;left:20%;right:-30%;background:var(--sage-dk)}
+.rahmen{position:absolute;left:6cqw;bottom:20%;width:16cqw;height:52cqh;border:1.4cqw solid #fffaf2;border-bottom:none;background:rgba(255,255,255,.06)}
+
+@media (max-width:760px){
+  .tafel{top:auto;bottom:14px;left:14px!important;right:14px!important;transform:none;width:auto;padding:20px 20px}
+  .tafel h2{font-size:23px}
+  .tafel p,.tafel li{font-size:15px}
+  .blase{font-size:2.6cqw}
+  .konzept{top:64px;bottom:auto}
+}
+footer.fuss{text-align:center;padding:40px 20px 80px;color:var(--muted);font-size:14px}
+body.ruhig .welt{height:auto!important}
+body.ruhig .welt>.sticky{position:relative;height:auto}
+body.ruhig .schreibtischebene,body.ruhig .raum{position:relative;height:100vh;opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">Ordnungs<span>sache</span></a>
+  <a class="btn" href="#kontakt" id="zumKontakt">Kennenlernen</a>
+</header>
+
+<div class="welt" id="welt">
+ <div class="sticky" style="padding:0;display:block">
+
+  <div class="schreibtischebene" id="ebene">
+    <div class="titel">
+      <h1 class="t1">Dein Schreibtisch sieht auch<br>manchmal <em>so</em> aus?</h1>
+      <h1 class="t2" style="opacity:0">Ich bringe <em>Ordnung</em> rein.<br>Komm, ich zeig dir mein Büro.</h1>
+    </div>
+    <div class="tisch" id="tisch">
+      <div class="ding" data-m="50,14,0" data-t="50,14,0" data-op="0,1"><div class="ablage schatten"></div></div>
+      <div class="ding" data-m="70,12,0" data-t="70,13,0" data-op="0,1"><div class="pflanze schatten"></div></div>
+      <div class="ding" data-m="56,60,-14" data-t="50,54,0"><div class="laptop schatten"><div class="deckel"><div class="screen"><div class="s1"><b>47</b>ungelesene Mails</div><div class="s2" style="opacity:0"><b>0</b>Posteingang leer ✓</div></div></div><div class="basis"></div></div></div>
+      <div class="ding" data-m="18,30,-32" data-t="15,57,0"><div class="blatt schatten"><i>Angebot?</i></div></div>
+      <div class="ding" data-m="82,22,24" data-t="15.6,56,0"><div class="blatt schatten"><i>Rechnung 12</i></div></div>
+      <div class="ding" data-m="30,82,48" data-t="16.2,55,0"><div class="blatt schatten"><i>Vertrag</i></div></div>
+      <div class="ding" data-m="26,52,63" data-t="27,57,90"><div class="stift schatten"></div></div>
+      <div class="ding" data-m="90,72,18" data-t="81,40,-2"><div class="zettel p schatten">Rechnungen schreiben!!</div></div>
+      <div class="ding" data-m="10,64,-22" data-t="91,40,2"><div class="zettel y schatten">Mails???</div></div>
+      <div class="ding" data-m="64,16,31" data-t="81,62,1"><div class="zettel g schatten">Termin Di vergessen</div></div>
+      <div class="ding" data-m="42,40,-40" data-t="91,62,-1"><div class="zettel y schatten">Steuer bis Fr</div></div>
+      <div class="ding" data-m="74,86,0" data-t="88,14,0"><div class="tasse schatten"></div></div>
+      <div class="ding" data-m="90,46,-12" data-t="13,17,0"><div class="kalender schatten"><div>DEZ</div><b>14</b></div></div>
+      <div class="ding" data-m="36,64,70" data-t="46,14,0"><div class="klammer"></div></div>
+      <div class="ding" data-m="66,34,-25" data-t="50,14,0"><div class="klammer"></div></div>
+      <div class="ding" data-m="12,88,10" data-t="54,14,0"><div class="klammer"></div></div>
+      <div class="ding" data-m="46,88,0" data-t="46,94,0" data-op="1,0"><div class="knull schatten"></div></div>
+      <div class="ding" data-m="84,56,0" data-t="84,56,0" data-op="1,0"><div class="knull schatten"></div></div>
+    </div>
+    <div class="hinweis">Scroll weiter</div>
+  </div>
+
+  <!-- Raum 1: Poststelle -->
+  <section class="raum" style="--w:#DCEBE0;--naechster:#F3E3B5;--ox:89%;--oy:54%">
+    <div class="wand"></div><div class="boden"></div>
+    <div class="pinn"><b style="left:2cqw;top:2cqh">Mo 10 Uhr</b><b style="left:9cqw;top:4cqh;background:var(--pink)">Di Call</b><b style="left:16cqw;top:1.5cqh;background:var(--mint)">Fr frei!</b></div>
+    <div class="regal post">
+      <div class="fach"><i></i></div><div class="fach"><i></i></div><div class="fach"><i></i></div><div class="fach"><i></i></div>
+      <div class="fach"><i></i></div><div class="fach"><i></i></div><div class="fach"><i></i></div><div class="fach"><i></i></div>
+      <div class="fach"><i></i></div><div class="fach"><i></i></div><div class="fach"><i></i></div><div class="fach"><i></i></div>
+    </div>
+    <div class="tuer" style="left:82cqw"><span>Archiv</span></div>
+    <div class="tafel" style="left:40%">
+      <div class="schild">Raum 1 · Poststelle</div>
+      <h2>Posteingang &amp; Termine</h2>
+      <p>Ich sortiere deine Mails, beantworte Standardanfragen und halte deinen Kalender aktuell. Am Freitag ist dein Posteingang leer.</p>
+    </div>
+  </section>
+
+  <!-- Raum 2: Archiv -->
+  <section class="raum" style="--w:#F3E3B5;--naechster:#F6D9DF;--ox:13%;--oy:54%">
+    <div class="wand"></div><div class="boden"></div>
+    <div class="tuer" style="left:6cqw"><span>Sprechzimmer</span></div>
+    <div class="regal archiv">
+      <div class="reihe"><div class="ordner" style="--c:#7E9C86" data-t="2025"></div><div class="ordner" style="--c:#7E9C86" data-t="2026"></div><div class="ordner" style="--c:#C8643B" data-t="Belege"></div><div class="ordner" style="--c:#C8643B" data-t="Steuer"></div><div class="ordner" style="--c:#F7E08A" data-t="Verträge"></div></div>
+      <div class="reihe"><div class="ordner" style="--c:#F6B8C8" data-t="A–K"></div><div class="ordner" style="--c:#F6B8C8" data-t="L–Z"></div><div class="ordner" style="--c:#BFE3C9" data-t="Angebote"></div><div class="ordner" style="--c:#BFE3C9" data-t="Projekte"></div><div class="ordner" style="--c:#1F2A2E" data-t="Wichtig"></div></div>
+      <div class="reihe"><div class="ordner" style="--c:#F7E08A" data-t="Ideen"></div><div class="ordner" style="--c:#7E9C86" data-t="Vorlagen"></div><div class="ordner" style="--c:#C8643B" data-t="Policen"></div><div class="ordner" style="--c:#F6B8C8" data-t="Mails"></div><div class="ordner" style="--c:#BFE3C9" data-t="2027"></div></div>
+    </div>
+    <div class="tafel" style="left:24%">
+      <div class="schild">Raum 2 · Archiv</div>
+      <h2>Rechnungen &amp; Ablage</h2>
+      <p>Ich schreibe deine Rechnungen, behalte offene Beträge im Blick und lege Belege so ab, dass deine Steuerberatung sich freut.</p>
+    </div>
+  </section>
+
+  <!-- Raum 3: Sprechzimmer -->
+  <section class="raum" style="--w:#F6D9DF;--naechster:#EDE6DA;--ox:89%;--oy:54%">
+    <div class="wand"></div><div class="boden"></div>
+    <div class="sessel"></div><div class="tischchen"></div><div class="telefon"></div>
+    <div class="blase" style="left:6cqw;top:12cqh">Danke für deine Anfrage!</div>
+    <div class="blase" style="left:16cqw;top:25cqh">Dein Termin ist bestätigt ✓</div>
+    <div class="blase" style="left:4cqw;top:38cqh">Hier sind deine Unterlagen</div>
+    <div class="tuer" style="left:82cqw"><span>Flur</span></div>
+    <div class="tafel" style="left:42%">
+      <div class="schild">Raum 3 · Sprechzimmer</div>
+      <h2>Kundinnen-Kommunikation</h2>
+      <p>Ich verschicke Infos, Erinnerungen und Unterlagen, freundlich und in deinem Ton. Deine Kundinnen fühlen sich gut betreut, auch wenn du gerade arbeitest.</p>
+    </div>
+  </section>
+
+  <!-- Raum 4: Flur mit drei Türen -->
+  <section class="raum" style="--w:#EDE6DA;--naechster:#D7E3D6;--ox:51.5%;--oy:53%">
+    <div class="wand"></div><div class="boden"></div><div class="laeufer"></div>
+    <div class="tuer n" style="left:6cqw;--naechster:#F3E3B5"><b>1</b><em>Kennenlernen</em></div>
+    <div class="tuer n" style="left:26cqw;--naechster:#F6D9DF"><b>2</b><em>Übergabe</em></div>
+    <div class="tuer n" style="left:46cqw"><b>3</b><em>Loslassen</em></div>
+    <div class="tafel" style="right:5%">
+      <div class="schild">Raum 4 · Flur</div>
+      <h2>Drei Türen zu mehr Ruhe</h2>
+      <p><strong>1 · Kennenlernen:</strong> 20 Minuten per Video. Du erzählst, was dich gerade am meisten Zeit kostet.</p>
+      <p><strong>2 · Übergabe:</strong> Wir legen fest, was ich übernehme, und richten die Zugänge sicher ein.</p>
+      <p><strong>3 · Loslassen:</strong> Ab jetzt läuft es. Jeden Freitag bekommst du eine kurze Übersicht.</p>
+    </div>
+  </section>
+
+  <!-- Raum 5: Janas Zimmer -->
+  <section class="raum" style="--w:#D7E3D6;--naechster:#F7D3A6;--ox:89%;--oy:54%">
+    <div class="wand"></div><div class="boden"></div>
+    <div class="fenster"></div><div class="topf"></div>
+    <div class="bild portrait"></div>
+    <div class="tuer" style="left:82cqw"><span>Feierabend</span></div>
+    <div class="tafel" style="left:40%">
+      <div class="schild">Raum 5 · Mein Zimmer</div>
+      <h2>Hallo, ich bin Jana.</h2>
+      <p>Ich war zwölf Jahre Büroleitung in einer Kanzlei. Heute unterstütze ich Selbstständige von zu Hause aus.</p>
+      <p style="font-family:Fraunces,serif;color:var(--ink);font-size:18px">„Ich wusste gar nicht mehr, wie sich ein leerer Posteingang anfühlt.“</p>
+      <p style="font-size:13px">Beispielstimme, Coachin</p>
+    </div>
+  </section>
+
+  <!-- Raum 6: Feierabend -->
+  <section class="raum" id="kontakt" style="--ox:50%;--oy:50%">
+    <div class="himmel"></div><div class="sonne"></div><div class="huegel"></div><div class="huegel zwei"></div>
+    <div class="rahmen"></div>
+    <div class="tafel" style="left:30%">
+      <div class="schild">Draußen · Feierabend</div>
+      <h2>Und du? Du hast frei.</h2>
+      <p>Feste Pakete ab 10 Stunden im Monat, <strong style="color:var(--ink)">ab 390 € im Monat</strong>. Im Kennenlernen finden wir heraus, was du wirklich brauchst.</p>
+      <a class="btn" href="#">Kennenlernen buchen</a>
+    </div>
+  </section>
+
+ </div>
+</div>
+
+<footer class="fuss">Ordnungssache · Jana Beispiel · Impressum · Datenschutz</footer>
+<div class="konzept">Konzept von <a href="/konzepte.html">TIKABI</a> · fiktive Kundin</div>
+
+<script>
+(function(){
+  const welt=document.getElementById('welt');
+  const ebene=document.getElementById('ebene'), tisch=document.getElementById('tisch');
+  const dinge=[...tisch.querySelectorAll('.ding')].map((el,i)=>{
+    const p=s=>s.split(',').map(Number);
+    return {el,m:p(el.dataset.m),t:p(el.dataset.t),op:el.dataset.op?p(el.dataset.op):null,i};
+  });
+  const raeume=[...document.querySelectorAll('.raum')];
+  const t1=document.querySelector('.t1'),t2=document.querySelector('.t2');
+  const s1=document.querySelector('.s1'),s2=document.querySelector('.s2');
+  const hinweis=document.querySelector('.hinweis');
+  const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ruhig) document.body.classList.add('ruhig');
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+  // Zeitleiste in "Einheiten"
+  const AUFRAEUMEN=2.2, ZOOM_START=2.4, ZOOM_DAUER=0.8, RAUM_START=3.0, RAUM_ABSTAND=1.8, HALTEN=1.3;
+  const ENDE=RAUM_START+(raeume.length-1)*RAUM_ABSTAND+1.6;
+  const VH_PRO_EINHEIT=55;
+  if(!ruhig) welt.style.height=(ENDE*VH_PRO_EINHEIT+100)+'vh';
+
+  function schreibtisch(p){
+    const n=dinge.length;
+    dinge.forEach(d=>{
+      const start=0.08+(d.i/n)*0.45;
+      const k=ease(clamp((p-start)/0.32));
+      const hub=Math.sin(k*Math.PI)*-3;
+      d.el.style.left=(d.m[0]+(d.t[0]-d.m[0])*k)+'%';
+      d.el.style.top=(d.m[1]+(d.t[1]-d.m[1])*k+hub)+'%';
+      d.el.style.transform=`rotate(${d.m[2]+(d.t[2]-d.m[2])*k}deg) scale(${1+Math.sin(k*Math.PI)*0.06})`;
+      if(d.op) d.el.style.opacity=d.op[0]+(d.op[1]-d.op[0])*k;
+    });
+    const w=clamp((p-0.55)/0.15);
+    t1.style.opacity=1-w; t2.style.opacity=w;
+    s1.style.opacity=1-w; s2.style.opacity=w;
+    hinweis.style.opacity=1-clamp(p/0.1);
+  }
+
+  function zeichne(u){
+    schreibtisch(clamp(u/AUFRAEUMEN));
+    // in den Laptop hineinzoomen
+    const z=ease(clamp((u-ZOOM_START)/ZOOM_DAUER));
+    tisch.style.transformOrigin='50% 54%';
+    tisch.style.transform=`scale(${1+11*z*z})`;
+    document.querySelector('.titel').style.opacity=1-clamp(z*3);
+    ebene.style.opacity=1-clamp((z-0.6)/0.4);
+    ebene.style.visibility=z>=1?'hidden':'visible';
+    // Räume
+    raeume.forEach((r,k)=>{
+      const s=RAUM_START+k*RAUM_ABSTAND;
+      const e=ease(clamp((u-s)/0.5));
+      const letzter=k===raeume.length-1;
+      const x=letzter?0:ease(clamp((u-(s+HALTEN))/0.5));
+      const sicht=e*(1-clamp((x-0.35)/0.45));
+      r.style.opacity=sicht;
+      r.style.transform=`scale(${(0.82+0.18*e)*(1+5*x*x)})`;
+      r.style.visibility=sicht<=0.001?'hidden':'visible';
+      r.classList.toggle('aktiv',sicht>0.5);
+      const tafel=r.querySelector('.tafel');
+      const ti=clamp((u-s-0.35)/0.3)*(1-clamp(x*3));
+      tafel.style.opacity=ti;
+      tafel.style.translate=`0 ${(1-ti)*24}px`;
+    });
+  }
+  function scroll(){
+    if(ruhig){schreibtisch(1);return;}
+    const r=welt.getBoundingClientRect();
+    const weg=welt.offsetHeight-innerHeight;
+    zeichne(clamp(-r.top/weg)*ENDE);
+  }
+  document.getElementById('zumKontakt').addEventListener('click',e=>{
+    if(ruhig) return; e.preventDefault();
+    scrollTo({top:welt.offsetTop+welt.offsetHeight-innerHeight-2,behavior:'smooth'});
+  });
+  addEventListener('scroll',()=>requestAnimationFrame(scroll),{passive:true});
+  addEventListener('resize',scroll);
+  scroll();
+})();
+</script>
+<script>/* Vorschau-Sprung: #u=5 springt an Stelle 5 der Zeitleiste */
+if(location.hash.startsWith('#u='))addEventListener('load',()=>setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';const w=document.getElementById('welt');const u=parseFloat(location.hash.slice(3));scrollTo(0,w.offsetTop+(w.offsetHeight-innerHeight)*u/(window.__ENDE||13.6))},300));</script>
+</body>
+</html>
