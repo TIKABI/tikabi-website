@@ -1,0 +1,110 @@
+---
+file: startseiten-satz.html
+title: Satz-Generator für deine Startseite | TIKABI
+description: Drei Vorschläge für den Anfang deiner Startseite, kostenlos. Du sagst, was du anbietest und für wen, der Generator schreibt dir Überschrift und Unterzeile.
+page: satz
+world: calm
+---
+<main id="main">
+<style>
+.sg{max-width:760px}
+.sg-form{display:grid;gap:18px;padding:clamp(22px,3vw,36px)}
+.sg-form label{display:grid;gap:8px;font-weight:600;color:var(--text-primary)}
+.sg-form .hilfe{font-weight:400;color:var(--text-muted);font-size:.92rem}
+.sg-form input[type=email],.sg-form input[type=text],.sg-form textarea{font:inherit;color:var(--text-primary);background:rgba(16,11,32,.55);border:1px solid var(--border-strong);border-radius:var(--radius-small);padding:13px 15px;width:100%;box-sizing:border-box}
+.sg-form textarea{min-height:92px;resize:vertical}
+.sg-form input:focus,.sg-form textarea:focus{outline:2px solid var(--focus-ring);outline-offset:2px;border-color:transparent}
+.sg-form .check{display:flex;gap:12px;align-items:flex-start;font-weight:400;color:var(--text-secondary);font-size:.95rem}
+.sg-form .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--color-pink);flex:none}
+.sg-form .klein{font-size:.85rem;color:var(--text-muted);margin:0}
+.sg-form .klein a{color:var(--text-accent-soft)}
+.sg-topf{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sg-fehler{color:#FFB8E2;margin:0}
+.sg-ergebnis{display:grid;gap:18px;margin-top:clamp(28px,4vw,44px)}
+.sg-karte{padding:clamp(22px,3vw,32px)}
+.sg-karte .nr{font:600 .75rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--text-accent-soft);margin:0 0 12px}
+.sg-karte h3{font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;margin:0 0 10px}
+.sg-karte .unter{color:var(--text-secondary);font-size:1.08rem;margin:0 0 14px}
+.sg-karte .warum{color:var(--text-muted);font-size:.92rem;margin:0;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.sg-warte{color:var(--text-secondary)}
+</style>
+<section class="page-hero" data-stop="Satz-Generator" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Kostenloser Satz-Generator</p>
+    <h1 id="page-title" data-reveal>Der erste Satz auf deiner <em>Startseite.</em></h1>
+    <p class="lead" data-reveal>Wer auf deine Website kommt, entscheidet in ein paar Sekunden, ob sie bleibt. Sag mir, was du anbietest und für wen. Dann bekommst du drei Vorschläge für Überschrift und Unterzeile, die du direkt anpassen kannst.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(16px,2vw,32px)" data-stop="Deine Angaben" aria-label="Satz-Generator">
+  <div class="wrap sg">
+    <p class="sg-fehler" id="sg-bestaetigt" hidden>Danke, deine Anmeldung zum Newsletter ist bestätigt.</p>
+    <form class="sg-form glass" id="sg-form" novalidate data-reveal>
+      <label>Was bietest du an?
+        <span class="hilfe">Zum Beispiel: Yoga für Schwangere, Steuerberatung für Selbstständige, Hochzeitsfotos</span>
+        <input type="text" name="angebot" maxlength="300" required>
+      </label>
+      <label>Für wen ist dein Angebot?
+        <span class="hilfe">Zum Beispiel: Frauen, die zum ersten Mal schwanger sind</span>
+        <input type="text" name="zielgruppe" maxlength="200" required>
+      </label>
+      <label>Wie sieht es bei deinen Kundinnen aus, bevor sie zu dir kommen? (freiwillig)
+        <span class="hilfe">Ein echter Moment hilft am meisten. Zum Beispiel: liegt nachts wach und googelt Wehen</span>
+        <textarea name="moment" maxlength="400"></textarea>
+      </label>
+      <label>Deine E-Mail-Adresse
+        <span class="hilfe">Dahin schicke ich dir die Vorschläge auch noch, damit du sie nicht verlierst.</span>
+        <input type="email" name="email" maxlength="254" autocomplete="email" required>
+      </label>
+      <label class="sg-topf" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check" id="sg-nl" hidden><input type="checkbox" name="newsletter"> <span>Ja, schick mir auch meinen Newsletter mit Website-Tipps, alle zwei Wochen. Du bekommst erst eine Mail zum Bestätigen und kannst dich jederzeit abmelden.</span></label>
+      <p class="klein">Deine Angaben werden mit Claude (Anthropic) verarbeitet, um die Vorschläge zu schreiben. Mehr dazu in der <a href="datenschutz.html#satz-generator">Datenschutzerklärung</a>.</p>
+      <p class="sg-fehler" id="sg-fehler" role="alert" hidden></p>
+      <div class="btn-row"><button class="btn btn-primary" type="submit" id="sg-los">Vorschläge schreiben<span aria-hidden="true">→</span></button></div>
+    </form>
+    <div class="sg-ergebnis" id="sg-ergebnis" aria-live="polite"></div>
+  </div>
+</section>
+<section class="section" data-stop="Weiter" aria-labelledby="closing-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="closing glass" data-reveal>
+      <p class="eyebrow">Website-Check</p>
+      <h2 id="closing-title">Und der Rest <em>deiner Website?</em></h2>
+      <p>Der erste Satz ist ein Anfang. Beim Website-Check schaue ich mir deine ganze Seite an und sage dir, was hakt und was du zuerst ändern kannst.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="website-check.html">Zum Website-Check<span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="kontakt.html">Lass uns sprechen</a></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var API='https://tikabi-website-check.netlify.app/api/satz';
+  var f=document.getElementById('sg-form'),fehler=document.getElementById('sg-fehler'),out=document.getElementById('sg-ergebnis'),los=document.getElementById('sg-los');
+  if(/[?&]bestaetigt=1/.test(location.search))document.getElementById('sg-bestaetigt').hidden=false;
+  fetch(API).then(function(r){return r.json()}).then(function(d){if(d&&d.newsletter)document.getElementById('sg-nl').hidden=false}).catch(function(){});
+  function zeigeFehler(t){fehler.textContent=t;fehler.hidden=!t}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();zeigeFehler('');
+    var d={angebot:f.angebot.value,zielgruppe:f.zielgruppe.value,moment:f.moment.value,email:f.email.value,website:f.website.value,newsletter:f.newsletter.checked};
+    if(d.angebot.trim().length<3)return zeigeFehler('Was bietest du an? Ein paar Worte reichen.');
+    if(d.zielgruppe.trim().length<3)return zeigeFehler('Für wen ist dein Angebot? Ein paar Worte reichen.');
+    if(!/^\S+@\S+\.\S+$/.test(d.email.trim()))return zeigeFehler('Bitte gib eine gültige E-Mail-Adresse ein.');
+    los.disabled=true;out.innerHTML='';out.appendChild(el('p','sg-warte','Einen Moment, deine Sätze werden geschrieben …'));
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        out.innerHTML='';
+        if(!x.ok||!x.j.vorschlaege){zeigeFehler((x.j&&x.j.fehler)||'Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.');return}
+        x.j.vorschlaege.forEach(function(v,i){
+          var k=el('article','sg-karte glass');
+          k.appendChild(el('p','nr','Vorschlag '+(i+1)));k.appendChild(el('h3',null,v.ueberschrift));
+          k.appendChild(el('p','unter',v.unterzeile));k.appendChild(el('p','warum',v.warum));out.appendChild(k);
+        });
+        out.appendChild(el('p','sg-warte','Nimm den, bei dem du denkst: Ja, so würde ich das sagen. Dann pass ihn an deine Worte an. Die Vorschläge sind auch in deinem Postfach.'));
+        out.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+      .catch(function(){out.innerHTML='';zeigeFehler('Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.')})
+      .finally(function(){los.disabled=false});
+  });
+})();
+</script>
+</main>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satz-Generator für deine Startseite | TIKABI</title>
+<meta name="description" content="Drei Vorschläge für den Anfang deiner Startseite, kostenlos. Du sagst, was du anbietest und für wen, der Generator schreibt dir Überschrift und Unterzeile.">
+<meta name="p:domain_verify" content="5758fb57194a7e2609e9ad555586eedd">
+<meta name="google-site-verification" content="5LhZcGlSAefq8kenro6ZX5SdHKt6UUN-iXRevz3vAdQ">
+<link rel="canonical" href="https://tikabi.de/startseiten-satz">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TIKABI">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Satz-Generator für deine Startseite | TIKABI">
+<meta property="og:description" content="Drei Vorschläge für den Anfang deiner Startseite, kostenlos. Du sagst, was du anbietest und für wen, der Generator schreibt dir Überschrift und Unterzeile.">
+<meta property="og:url" content="https://tikabi.de/startseiten-satz">
+<meta property="og:image" content="https://tikabi.de/assets/img/og-tikabi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TIKABI: Webdesign und digitale Helfer für selbstständige Frauen">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#1A1233">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tikabi.css">
+</head>
+<body data-page="satz" data-world="calm">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<!-- Die Welt: bleibt über alle Seiten bestehen -->
+<div class="world" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="orb orb--1"><i></i></div>
+  <div class="orb orb--2"><i></i></div>
+  <div class="orb orb--3"><i></i></div>
+  <canvas id="stars"></canvas>
+</div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" data-nav="home" aria-label="TIKABI, zur Startseite">TIKABI</a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="shop.html" data-nav="guides">Guides</a>
+      <a href="website-check.html" data-nav="tools">Website-Check</a>
+      <a href="webdesign.html" data-nav="webdesign">Webdesign</a>
+      <a href="ueber-mich.html" data-nav="about">Über mich</a>
+      <a class="nav-cta" href="kontakt.html" data-nav="contact">Lass uns sprechen</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn map-btn" type="button" data-map-open aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>
+        <span class="lbl">Menü</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Stationen dieser Seite"></nav>
+
+<!-- Weltkarte -->
+<div class="map" id="map" role="dialog" aria-modal="true" aria-labelledby="map-title" aria-hidden="true">
+  <div class="map-panel glass">
+    <div class="map-head">
+      <div>
+        <p class="eyebrow">Wohin soll die Reise gehen?</p>
+        <h2 id="map-title">Weltkarte</h2>
+      </div>
+      <button class="icon-btn map-close" type="button" data-map-close aria-label="Weltkarte schließen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="map-stage">
+      <svg class="map-svg map-svg--wide" viewBox="0 0 1000 520" aria-hidden="true" focusable="false">
+        <path class="map-land" d="M40,300 C60,220 140,190 210,210 C290,232 330,300 300,370 C270,440 150,470 90,430 C50,405 30,350 40,300Z"/>
+        <path class="map-land" d="M190,90 C240,50 340,60 360,120 C380,180 330,230 270,230 C210,230 160,140 190,90Z"/>
+        <path class="map-land" d="M380,250 C430,200 520,210 560,260 C600,310 570,400 500,430 C430,455 360,410 350,340 C345,300 355,270 380,250Z"/>
+        <path class="map-land" d="M610,70 C680,30 780,50 800,120 C820,190 770,250 700,250 C640,250 590,180 610,70Z"/>
+        <path class="map-land" d="M730,290 C790,260 890,280 910,340 C930,400 870,460 800,450 C740,440 690,330 730,290Z"/>
+        <path class="map-land" d="M850,80 C890,50 960,70 968,130 C975,190 925,220 885,195 C845,170 825,110 850,80Z"/>
+        <path class="map-land" d="M548,432 C568,388 672,382 708,424 C738,462 696,512 630,510 C574,508 532,472 548,432Z"/>
+        <ellipse class="map-contour" cx="628" cy="450" rx="44" ry="28"/>
+        <ellipse class="map-contour" cx="450" cy="335" rx="80" ry="62"/><ellipse class="map-contour" cx="450" cy="335" rx="46" ry="34"/>
+        <ellipse class="map-contour" cx="700" cy="150" rx="70" ry="54"/><ellipse class="map-contour" cx="150" cy="330" rx="86" ry="64"/>
+        <g class="map-compass" transform="translate(940 470)"><circle r="20"/><path d="M0-30V30M-30 0H30" stroke-linecap="round"/><path d="M0-20L5 0 0 20-5 0z" fill="#FF0098" stroke="none"/><text y="-36" text-anchor="middle">N</text></g>
+        <path id="map-path-wide" class="map-route" d="M90,374 C150,250 190,150 270,156 C360,162 390,330 470,333 C560,336 580,150 660,146 C720,150 600,380 628,452 C656,520 760,420 790,343 C860,346 860,160 910,156"/>
+        <circle class="map-traveler" r="5"><animateMotion dur="18s" repeatCount="indefinite" path="M90,374 C150,250 190,150 270,156 C360,162 390,330 470,333 C560,336 580,150 660,146 C720,150 600,380 628,452 C656,520 760,420 790,343 C860,346 860,160 910,156"/></circle>
+      </svg>
+      <svg class="map-svg map-svg--tall" viewBox="0 0 400 640" aria-hidden="true" focusable="false">
+        <ellipse class="map-land" cx="88" cy="45" rx="90" ry="40" transform="rotate(-6 88 45)"/><ellipse class="map-land" cx="296" cy="135" rx="90" ry="40" transform="rotate(7 296 135)"/><ellipse class="map-land" cx="88" cy="225" rx="90" ry="40" transform="rotate(-6 88 225)"/><ellipse class="map-land" cx="296" cy="315" rx="90" ry="40" transform="rotate(7 296 315)"/><ellipse class="map-land" cx="88" cy="405" rx="90" ry="40" transform="rotate(-6 88 405)"/><ellipse class="map-land" cx="296" cy="495" rx="90" ry="40" transform="rotate(7 296 495)"/><ellipse class="map-land" cx="88" cy="585" rx="90" ry="40" transform="rotate(-6 88 585)"/>
+        <path class="map-route" d="M88,45 C296,65 88,115 296,135 C88,155 296,205 88,225 C296,245 88,295 296,315 C88,335 296,385 88,405 C296,425 88,475 296,495 C88,515 296,565 88,585"/>
+        <circle class="map-traveler" r="5"><animateMotion dur="22s" repeatCount="indefinite" path="M88,45 C296,65 88,115 296,135 C88,155 296,205 88,225 C296,245 88,295 296,315 C88,335 296,385 88,405 C296,425 88,475 296,495 C88,515 296,565 88,585"/></circle>
+      </svg>
+      <ul class="map-nodes">
+        <li><a class="map-node" href="index.html" data-nav="home" style="--x:9;--y:72;--tx:22;--ty:7.0"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></span><span class="name">Start</span></a></li>
+        <li><a class="map-node" href="shop.html" data-nav="guides" style="--x:27;--y:30;--tx:74;--ty:21.1"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3V4zM4 17a3 3 0 013-3h11"/></svg></span><span class="name">Guides</span></a></li>
+        <li><a class="map-node" href="website-check.html" data-nav="tools" style="--x:47;--y:64;--tx:22;--ty:35.2"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg></span><span class="name">Website-Check</span></a></li>
+        <li><a class="map-node" href="webdesign.html" data-nav="webdesign" style="--x:66;--y:28;--tx:74;--ty:49.2"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg></span><span class="name">Webdesign</span></a></li>
+        <li><a class="map-node" href="konzepte.html" data-nav="konzepte" style="--x:62.8;--y:87;--tx:22;--ty:63.3"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></span><span class="name">Konzepte</span></a></li>
+        <li><a class="map-node" href="ueber-mich.html" data-nav="about" style="--x:79;--y:66;--tx:74;--ty:77.3"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span><span class="name">Über mich</span></a></li>
+        <li><a class="map-node" href="kontakt.html" data-nav="contact" style="--x:91;--y:30;--tx:22;--ty:91.4"><span class="here">Du bist hier</span><span class="pin"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg></span><span class="name">Lass uns sprechen</span></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="stage">
+<main id="main">
+<style>
+.sg{max-width:760px}
+.sg-form{display:grid;gap:18px;padding:clamp(22px,3vw,36px)}
+.sg-form label{display:grid;gap:8px;font-weight:600;color:var(--text-primary)}
+.sg-form .hilfe{font-weight:400;color:var(--text-muted);font-size:.92rem}
+.sg-form input[type=email],.sg-form input[type=text],.sg-form textarea{font:inherit;color:var(--text-primary);background:rgba(16,11,32,.55);border:1px solid var(--border-strong);border-radius:var(--radius-small);padding:13px 15px;width:100%;box-sizing:border-box}
+.sg-form textarea{min-height:92px;resize:vertical}
+.sg-form input:focus,.sg-form textarea:focus{outline:2px solid var(--focus-ring);outline-offset:2px;border-color:transparent}
+.sg-form .check{display:flex;gap:12px;align-items:flex-start;font-weight:400;color:var(--text-secondary);font-size:.95rem}
+.sg-form .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--color-pink);flex:none}
+.sg-form .klein{font-size:.85rem;color:var(--text-muted);margin:0}
+.sg-form .klein a{color:var(--text-accent-soft)}
+.sg-topf{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sg-fehler{color:#FFB8E2;margin:0}
+.sg-ergebnis{display:grid;gap:18px;margin-top:clamp(28px,4vw,44px)}
+.sg-karte{padding:clamp(22px,3vw,32px)}
+.sg-karte .nr{font:600 .75rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--text-accent-soft);margin:0 0 12px}
+.sg-karte h3{font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;margin:0 0 10px}
+.sg-karte .unter{color:var(--text-secondary);font-size:1.08rem;margin:0 0 14px}
+.sg-karte .warum{color:var(--text-muted);font-size:.92rem;margin:0;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.sg-warte{color:var(--text-secondary)}
+</style>
+<section class="page-hero" data-stop="Satz-Generator" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Kostenloser Satz-Generator</p>
+    <h1 id="page-title" data-reveal>Der erste Satz auf deiner <em>Startseite.</em></h1>
+    <p class="lead" data-reveal>Wer auf deine Website kommt, entscheidet in ein paar Sekunden, ob sie bleibt. Sag mir, was du anbietest und für wen. Dann bekommst du drei Vorschläge für Überschrift und Unterzeile, die du direkt anpassen kannst.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(16px,2vw,32px)" data-stop="Deine Angaben" aria-label="Satz-Generator">
+  <div class="wrap sg">
+    <p class="sg-fehler" id="sg-bestaetigt" hidden>Danke, deine Anmeldung zum Newsletter ist bestätigt.</p>
+    <form class="sg-form glass" id="sg-form" novalidate data-reveal>
+      <label>Was bietest du an?
+        <span class="hilfe">Zum Beispiel: Yoga für Schwangere, Steuerberatung für Selbstständige, Hochzeitsfotos</span>
+        <input type="text" name="angebot" maxlength="300" required>
+      </label>
+      <label>Für wen ist dein Angebot?
+        <span class="hilfe">Zum Beispiel: Frauen, die zum ersten Mal schwanger sind</span>
+        <input type="text" name="zielgruppe" maxlength="200" required>
+      </label>
+      <label>Wie sieht es bei deinen Kundinnen aus, bevor sie zu dir kommen? (freiwillig)
+        <span class="hilfe">Ein echter Moment hilft am meisten. Zum Beispiel: liegt nachts wach und googelt Wehen</span>
+        <textarea name="moment" maxlength="400"></textarea>
+      </label>
+      <label>Deine E-Mail-Adresse
+        <span class="hilfe">Dahin schicke ich dir die Vorschläge auch noch, damit du sie nicht verlierst.</span>
+        <input type="email" name="email" maxlength="254" autocomplete="email" required>
+      </label>
+      <label class="sg-topf" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check" id="sg-nl" hidden><input type="checkbox" name="newsletter"> <span>Ja, schick mir auch meinen Newsletter mit Website-Tipps, alle zwei Wochen. Du bekommst erst eine Mail zum Bestätigen und kannst dich jederzeit abmelden.</span></label>
+      <p class="klein">Deine Angaben werden mit Claude (Anthropic) verarbeitet, um die Vorschläge zu schreiben. Mehr dazu in der <a href="datenschutz.html#satz-generator">Datenschutzerklärung</a>.</p>
+      <p class="sg-fehler" id="sg-fehler" role="alert" hidden></p>
+      <div class="btn-row"><button class="btn btn-primary" type="submit" id="sg-los">Vorschläge schreiben<span aria-hidden="true">→</span></button></div>
+    </form>
+    <div class="sg-ergebnis" id="sg-ergebnis" aria-live="polite"></div>
+  </div>
+</section>
+<section class="section" data-stop="Weiter" aria-labelledby="closing-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="closing glass" data-reveal>
+      <p class="eyebrow">Website-Check</p>
+      <h2 id="closing-title">Und der Rest <em>deiner Website?</em></h2>
+      <p>Der erste Satz ist ein Anfang. Beim Website-Check schaue ich mir deine ganze Seite an und sage dir, was hakt und was du zuerst ändern kannst.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="website-check.html">Zum Website-Check<span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="kontakt.html">Lass uns sprechen</a></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var API='https://tikabi-website-check.netlify.app/api/satz';
+  var f=document.getElementById('sg-form'),fehler=document.getElementById('sg-fehler'),out=document.getElementById('sg-ergebnis'),los=document.getElementById('sg-los');
+  if(/[?&]bestaetigt=1/.test(location.search))document.getElementById('sg-bestaetigt').hidden=false;
+  fetch(API).then(function(r){return r.json()}).then(function(d){if(d&&d.newsletter)document.getElementById('sg-nl').hidden=false}).catch(function(){});
+  function zeigeFehler(t){fehler.textContent=t;fehler.hidden=!t}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();zeigeFehler('');
+    var d={angebot:f.angebot.value,zielgruppe:f.zielgruppe.value,moment:f.moment.value,email:f.email.value,website:f.website.value,newsletter:f.newsletter.checked};
+    if(d.angebot.trim().length<3)return zeigeFehler('Was bietest du an? Ein paar Worte reichen.');
+    if(d.zielgruppe.trim().length<3)return zeigeFehler('Für wen ist dein Angebot? Ein paar Worte reichen.');
+    if(!/^\S+@\S+\.\S+$/.test(d.email.trim()))return zeigeFehler('Bitte gib eine gültige E-Mail-Adresse ein.');
+    los.disabled=true;out.innerHTML='';out.appendChild(el('p','sg-warte','Einen Moment, deine Sätze werden geschrieben …'));
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        out.innerHTML='';
+        if(!x.ok||!x.j.vorschlaege){zeigeFehler((x.j&&x.j.fehler)||'Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.');return}
+        x.j.vorschlaege.forEach(function(v,i){
+          var k=el('article','sg-karte glass');
+          k.appendChild(el('p','nr','Vorschlag '+(i+1)));k.appendChild(el('h3',null,v.ueberschrift));
+          k.appendChild(el('p','unter',v.unterzeile));k.appendChild(el('p','warum',v.warum));out.appendChild(k);
+        });
+        out.appendChild(el('p','sg-warte','Nimm den, bei dem du denkst: Ja, so würde ich das sagen. Dann pass ihn an deine Worte an. Die Vorschläge sind auch in deinem Postfach.'));
+        out.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+      .catch(function(){out.innerHTML='';zeigeFehler('Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.')})
+      .finally(function(){los.disabled=false});
+  });
+})();
+</script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="TIKABI, zur Startseite">TIKABI</a>
+        <p>Webdesign und digitale Helfer für selbstständige Frauen.</p>
+        <p class="tag">Dein Business. Dein nächster Schritt.</p>
+      </div>
+      <nav class="footer-col" aria-label="Entdecken">
+        <h4>Entdecken</h4>
+        <ul>
+          <li><a href="shop.html">Website-Guides</a></li>
+          <li><a href="website-check.html#website-check">Website-Check</a></li>
+          <li><a href="webdesign.html">Webdesign</a></li>
+          <li><a href="konzepte.html">Konzepte</a></li>
+          <li><a href="ratgeber.html">Ratgeber</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="TIKABI">
+        <h4>TIKABI</h4>
+        <ul>
+          <li><a href="ueber-mich.html">Über mich</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="mailto:hello@tikabi.de">hello@tikabi.de</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Soziale Netzwerke">
+        <h4>Bleiben wir in Kontakt</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/tikabiwebdesign/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://de.pinterest.com/TIKABIwebdesign/" target="_blank" rel="noopener">Pinterest</a></li>
+          <li><a href="https://wa.me/message/7QR7ZZN3UT7TO1" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </nav>
+    </div>
+    <nav class="footer-legal" aria-label="Rechtliche Links">
+      <h4>Rechtliche Links</h4>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="agb.html">AGB</a></li>
+        <li><a href="widerruf.html">Widerrufsbelehrung</a></li>
+        <li><a href="rueckerstattung.html">Rückerstattung</a></li>
+        <li><a href="versand.html">Versandrichtlinien</a></li>
+      </ul>
+    </nav>
+    <p class="footer-end">© 2026&nbsp; TIKABI. Alle Rechte vorbehalten.</p>
+  </div>
+</footer>
+</div>
+
+<div class="sc-pop" id="sc-pop" role="dialog" aria-modal="false" aria-labelledby="sc-pop-title" hidden>
+  <button class="sc-pop-x" type="button" aria-label="Schließen" data-sc-close>&times;</button>
+  <img class="sc-pop-img" src="assets/img/avatar-check.webp" alt="" width="1400" height="933" loading="lazy">
+  <div class="sc-pop-body">
+    <p class="sc-pop-eyebrow">Kostenloser Selbstcheck</p>
+    <p class="sc-pop-title" id="sc-pop-title">Wo verliert deine Website <em>Besucherinnen?</em></p>
+    <p class="sc-pop-text">Finde es in 10 Minuten selbst heraus. Dazu bekommst du alle zwei Wochen einen Website-Tipp per Mail.</p>
+    <a class="btn btn-primary sc-pop-btn" href="https://a8ce94d8.sibforms.com/serve/MUIFAMRxt6hW4-R5pR_eJqsj4Au7INMet5BIVzZCZ40pJs6mEwC1Vq6puetsloJy-CzCuAokqlVdeOtS3jvt4oR1DHOogWoPa3aKhC1adrz_KSIVz1LhoxxIwuJ9n2V0x8lLSNRG7nx0IQ5RPg3mXRo3rjJ4cZvwv9AsQe_MxMp2N88vKEIb1-A3N_a09bE4xKbO64LujNH7ducF" target="_blank" rel="noopener" data-sc-go>Selbstcheck holen<span aria-hidden="true">→</span></a>
+    <p class="sc-pop-fine">Newsletter-Anmeldung. Jederzeit wieder abmeldbar.</p>
+  </div>
+</div>
+<script src="assets/tikabi.js" defer></script>
+</body>
+</html>
