@@ -1,7 +1,7 @@
 ---
 file: startseiten-satz.html
 title: Satz-Generator für deine Startseite | TIKABI
-description: Drei Vorschläge für den Anfang deiner Startseite, kostenlos. Du sagst, was du anbietest und für wen, der Generator schreibt dir Überschrift und Unterzeile.
+description: Drei Vorschläge für den Anfang deiner Startseite, kostenlos. Du sagst, was du anbietest und für wen, der Generator schreibt dir Überschrift, Unterzeile und Buttontext.
 page: satz
 world: calm
 ---
@@ -25,14 +25,16 @@ world: calm
 .sg-karte .nr{font:600 .75rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--text-accent-soft);margin:0 0 12px}
 .sg-karte h3{font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;margin:0 0 10px}
 .sg-karte .unter{color:var(--text-secondary);font-size:1.08rem;margin:0 0 14px}
-.sg-karte .warum{color:var(--text-muted);font-size:.92rem;margin:0;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.sg-karte .sg-btn{display:inline-block;font-weight:600;font-size:.95rem;color:var(--text-primary);border:1px solid var(--border-strong);border-radius:999px;padding:8px 16px;margin:0}
+.sg-karte .sg-btn-label{color:var(--text-muted);font-size:.85rem;margin:0 0 8px}
+.sg-hinweis{color:var(--text-secondary);margin:0}
 .sg-warte{color:var(--text-secondary)}
 </style>
 <section class="page-hero" data-stop="Satz-Generator" aria-labelledby="page-title">
   <div class="wrap">
     <p class="eyebrow" data-reveal>Kostenloser Satz-Generator</p>
     <h1 id="page-title" data-reveal>Der erste Satz auf deiner <em>Startseite.</em></h1>
-    <p class="lead" data-reveal>Wer auf deine Website kommt, entscheidet in ein paar Sekunden, ob sie bleibt. Sag mir, was du anbietest und für wen. Dann bekommst du drei Vorschläge für Überschrift und Unterzeile, die du direkt anpassen kannst.</p>
+    <p class="lead" data-reveal>Wer auf deine Website kommt, entscheidet in ein paar Sekunden, ob sie bleibt. Sag mir, was du anbietest und für wen. Dann bekommst du drei Vorschläge für Überschrift, Unterzeile und Button, die du direkt anpassen kannst.</p>
   </div>
 </section>
 <section class="section" style="padding-top:clamp(16px,2vw,32px)" data-stop="Deine Angaben" aria-label="Satz-Generator">
@@ -47,9 +49,13 @@ world: calm
         <span class="hilfe">Zum Beispiel: Frauen, die zum ersten Mal schwanger sind</span>
         <input type="text" name="zielgruppe" maxlength="200" required>
       </label>
-      <label>Wie sieht es bei deinen Kundinnen aus, bevor sie zu dir kommen? (freiwillig)
-        <span class="hilfe">Ein echter Moment hilft am meisten. Zum Beispiel: liegt nachts wach und googelt Wehen</span>
-        <textarea name="moment" maxlength="400"></textarea>
+      <label>Wobei hilft dein Angebot konkret? (freiwillig)
+        <span class="hilfe">Zum Beispiel: ruhig in die Geburt gehen, die Steuererklärung pünktlich abgeben</span>
+        <textarea name="nutzen" maxlength="300"></textarea>
+      </label>
+      <label>Wohin soll der Button auf deiner Startseite führen? (freiwillig)
+        <span class="hilfe">Zum Beispiel: Erstgespräch buchen, Kursplan, Guide kaufen</span>
+        <input type="text" name="ziel" maxlength="150">
       </label>
       <label>Deine E-Mail-Adresse
         <span class="hilfe">Dahin schicke ich dir die Vorschläge auch noch, damit du sie nicht verlierst.</span>
@@ -69,7 +75,7 @@ world: calm
     <div class="closing glass" data-reveal>
       <p class="eyebrow">Website-Check</p>
       <h2 id="closing-title">Und der Rest <em>deiner Website?</em></h2>
-      <p>Der erste Satz ist ein Anfang. Beim Website-Check schaue ich mir deine ganze Seite an und sage dir, was hakt und was du zuerst ändern kannst.</p>
+      <p>Der erste Satz ist ein Anfang. Beim Website-Check wird deine ganze Seite nach meinen Kriterien geprüft und du erfährst, was hakt und was du zuerst ändern kannst.</p>
       <div class="btn-row"><a class="btn btn-primary" href="website-check.html">Zum Website-Check<span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="kontakt.html">Lass uns sprechen</a></div>
     </div>
   </div>
@@ -84,7 +90,7 @@ world: calm
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   f.addEventListener('submit',function(ev){
     ev.preventDefault();zeigeFehler('');
-    var d={angebot:f.angebot.value,zielgruppe:f.zielgruppe.value,moment:f.moment.value,email:f.email.value,website:f.website.value,newsletter:f.newsletter.checked};
+    var d={angebot:f.angebot.value,zielgruppe:f.zielgruppe.value,nutzen:f.nutzen.value,ziel:f.ziel.value,email:f.email.value,website:f.website.value,newsletter:f.newsletter.checked};
     if(d.angebot.trim().length<3)return zeigeFehler('Was bietest du an? Ein paar Worte reichen.');
     if(d.zielgruppe.trim().length<3)return zeigeFehler('Für wen ist dein Angebot? Ein paar Worte reichen.');
     if(!/^\S+@\S+\.\S+$/.test(d.email.trim()))return zeigeFehler('Bitte gib eine gültige E-Mail-Adresse ein.');
@@ -96,10 +102,11 @@ world: calm
         if(!x.ok||!x.j.vorschlaege){zeigeFehler((x.j&&x.j.fehler)||'Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.');return}
         x.j.vorschlaege.forEach(function(v,i){
           var k=el('article','sg-karte glass');
-          k.appendChild(el('p','nr','Vorschlag '+(i+1)));k.appendChild(el('h3',null,v.ueberschrift));
-          k.appendChild(el('p','unter',v.unterzeile));k.appendChild(el('p','warum',v.warum));out.appendChild(k);
+          k.appendChild(el('p','nr','Vorschlag '+(i+1)+' · Schwerpunkt '+v.schwerpunkt));k.appendChild(el('h3',null,v.ueberschrift));
+          k.appendChild(el('p','unter',v.unterzeile));k.appendChild(el('p','sg-btn-label','Button'));k.appendChild(el('p','sg-btn',v.button));out.appendChild(k);
         });
-        out.appendChild(el('p','sg-warte','Nimm den, bei dem du denkst: Ja, so würde ich das sagen. Dann pass ihn an deine Worte an. Die Vorschläge sind auch in deinem Postfach.'));
+        if(x.j.tipp)out.appendChild(el('p','sg-hinweis','Noch ein Tipp: '+x.j.tipp));
+        out.appendChild(el('p','sg-hinweis','So findest du den richtigen: Lies jeden Vorschlag ohne Bild und Logo. Würde eine fremde Person sofort verstehen, was du anbietest? Nimm den verständlichsten und pass ihn an deine Worte an. Die Vorschläge sind auch in deinem Postfach.'));
         out.scrollIntoView({behavior:'smooth',block:'start'});
       })
       .catch(function(){out.innerHTML='';zeigeFehler('Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.')})
