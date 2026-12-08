@@ -62,7 +62,8 @@ world: calm
         <input type="email" name="email" maxlength="254" autocomplete="email" required>
       </label>
       <label class="sg-topf" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="check" id="sg-nl" hidden><input type="checkbox" name="newsletter"> <span>Ja, schick mir auch meinen Newsletter mit Website-Tipps, alle zwei Wochen. Du bekommst erst eine Mail zum Bestätigen und kannst dich jederzeit abmelden.</span></label>
+      <p class="klein" style="color:var(--text-secondary);font-size:.95rem">Der Generator ist kostenlos. Dafür bekommst du alle zwei Wochen meinen Newsletter mit Website-Tipps. Abmelden geht jederzeit mit einem Klick.</p>
+      <label class="check" id="sg-nl"><input type="checkbox" name="newsletter" required> <span>Ja, ich möchte den Newsletter. Ich bekomme erst eine Mail zum Bestätigen.</span></label>
       <p class="klein">Deine Angaben werden mit Claude (Anthropic) verarbeitet, um die Vorschläge zu schreiben. Mehr dazu in der <a href="datenschutz.html#satz-generator">Datenschutzerklärung</a>.</p>
       <p class="sg-fehler" id="sg-fehler" role="alert" hidden></p>
       <div class="btn-row"><button class="btn btn-primary" type="submit" id="sg-los">Vorschläge schreiben<span aria-hidden="true">→</span></button></div>
@@ -85,7 +86,6 @@ world: calm
   var API='https://tikabi-website-check.netlify.app/api/satz';
   var f=document.getElementById('sg-form'),fehler=document.getElementById('sg-fehler'),out=document.getElementById('sg-ergebnis'),los=document.getElementById('sg-los');
   if(/[?&]bestaetigt=1/.test(location.search))document.getElementById('sg-bestaetigt').hidden=false;
-  fetch(API).then(function(r){return r.json()}).then(function(d){if(d&&d.newsletter)document.getElementById('sg-nl').hidden=false}).catch(function(){});
   function zeigeFehler(t){fehler.textContent=t;fehler.hidden=!t}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   f.addEventListener('submit',function(ev){
@@ -94,6 +94,7 @@ world: calm
     if(d.angebot.trim().length<3)return zeigeFehler('Was bietest du an? Ein paar Worte reichen.');
     if(d.zielgruppe.trim().length<3)return zeigeFehler('Für wen ist dein Angebot? Ein paar Worte reichen.');
     if(!/^\S+@\S+\.\S+$/.test(d.email.trim()))return zeigeFehler('Bitte gib eine gültige E-Mail-Adresse ein.');
+    if(!d.newsletter)return zeigeFehler('Setz bitte noch den Haken beim Newsletter. Dafür ist der Generator kostenlos.');
     los.disabled=true;out.innerHTML='';out.appendChild(el('p','sg-warte','Einen Moment, deine Sätze werden geschrieben …'));
     fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
