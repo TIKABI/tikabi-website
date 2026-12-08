@@ -127,6 +127,10 @@ for src in sorted((BUILD / "pages").glob("*.html")):
                   .replace("{{PAGE}}", meta["page"])
                   .replace("{{WORLD}}", meta.get("world", "full"))
                   .replace("{{MAIN}}", main))
+    if meta.get("layout") == "eigen":
+        # Eigene, vollständige Seite ohne gemeinsamen Rahmen (z. B. die Inselwelt auf der Startseite, aus _build/inselwelt.py)
+        html = (main.replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["description"])
+                    .replace("{{CANONICAL}}", canonical(meta["file"])).replace("{{JSONLD}}", jsonld(meta["file"], main, meta)))
     if meta["file"] == "404.html":
         # Die Fehlerseite erscheint unter beliebigen Adressen: feste Basis für Links und Bilder, nicht indexieren.
         html = html.replace("<head>", '<head>\n<base href="/">\n<meta name="robots" content="noindex">', 1)
