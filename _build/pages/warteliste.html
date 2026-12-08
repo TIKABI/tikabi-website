@@ -1,0 +1,94 @@
+---
+file: warteliste.html
+title: Warteliste Website Basic im Januar | TIKABI
+description: Im Januar sind 2 Plätze für Website Basic frei. Trag dich auf die Warteliste ein, dann bekommst du am 4. Januar zuerst den Link zum Buchen.
+page: warteliste
+world: calm
+---
+<main id="main">
+<style>
+.wl{max-width:760px}
+.wl-paket{padding:clamp(22px,3vw,36px);margin-bottom:clamp(20px,3vw,32px)}
+.wl-paket h2{font-family:var(--font-heading);font-size:clamp(1.4rem,2.4vw,1.9rem);margin:0 0 6px}
+.wl-paket .preis{color:var(--text-accent-soft);font-weight:600;margin:0 0 16px}
+.wl-paket a{color:var(--text-accent-soft)}
+.wl-form{display:grid;gap:18px;padding:clamp(22px,3vw,36px)}
+.wl-form label{display:grid;gap:8px;font-weight:600;color:var(--text-primary)}
+.wl-form .hilfe{font-weight:400;color:var(--text-muted);font-size:.92rem}
+.wl-form input[type=email],.wl-form input[type=text]{font:inherit;color:var(--text-primary);background:rgba(16,11,32,.55);border:1px solid var(--border-strong);border-radius:var(--radius-small);padding:13px 15px;width:100%;box-sizing:border-box}
+.wl-form input:focus{outline:2px solid var(--focus-ring);outline-offset:2px;border-color:transparent}
+.wl-form .klein{font-size:.85rem;color:var(--text-muted);margin:0}
+.wl-form .klein a{color:var(--text-accent-soft)}
+.wl-topf{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wl-fehler{color:#FFB8E2;margin:0}
+.wl-danke{padding:clamp(22px,3vw,36px)}
+.wl-danke h2{font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2.1rem);margin:0 0 10px}
+.wl-danke p{color:var(--text-secondary);margin:0}
+</style>
+<section class="page-hero" data-stop="Warteliste" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Website Basic · Januar</p>
+    <h1 id="page-title" data-reveal>2 Website-Plätze im <em>Januar frei.</em></h1>
+    <p class="lead" data-reveal>Trag dich auf die Warteliste ein. Am 4. Januar um 9 Uhr öffnet die Buchung und du bekommst den Link als Erste per Mail. Das Eintragen ist unverbindlich.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(16px,2vw,32px)" data-stop="Eintragen" aria-label="Warteliste">
+  <div class="wrap wl">
+    <div class="wl-paket glass" data-reveal>
+      <h2>Website Basic</h2>
+      <p class="preis">1.990 €, fester Preis</p>
+      <ul class="checklist">
+        <li>Eine Website mit bis zu 5 Seiten, gestaltet für dein Angebot</li>
+        <li>Du musst nichts schreiben. Du füllst einmal mein Onboarding aus, die Texte mach ich aus deinen Antworten.</li>
+        <li>3 Monate Website-Wächter</li>
+        <li>Ein Website-Check 30 Tage nach dem Start</li>
+        <li>Wir legen vorher zusammen fest, an welchem Tag deine Website online geht.</li>
+      </ul>
+      <p class="klein" style="margin:16px 0 0"><a href="webdesign.html#basic">Alle Infos zu Website Basic</a></p>
+    </div>
+    <form class="wl-form glass" id="wl-form" novalidate data-reveal>
+      <label>Dein Vorname
+        <input type="text" name="vorname" maxlength="60" autocomplete="given-name" required>
+      </label>
+      <label>Deine E-Mail-Adresse
+        <span class="hilfe">Dahin schicke ich dir am 4. Januar den Link zum Buchen.</span>
+        <input type="email" name="email" maxlength="254" autocomplete="email" required>
+      </label>
+      <label>Was bietest du an? (freiwillig)
+        <span class="hilfe">Ein paar Worte reichen, zum Beispiel: Yoga für Schwangere</span>
+        <input type="text" name="angebot" maxlength="200">
+      </label>
+      <label class="wl-topf" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="klein">Ich schreib dir nur wegen der Buchung im Januar, das ist kein Newsletter. Wenn du nicht buchst, lösche ich deine Angaben Ende Januar. Mehr dazu in der <a href="datenschutz.html#warteliste">Datenschutzerklärung</a>.</p>
+      <p class="wl-fehler" id="wl-fehler" role="alert" hidden></p>
+      <div class="btn-row"><button class="btn btn-primary" type="submit" id="wl-los">Auf die Warteliste<span aria-hidden="true">→</span></button></div>
+    </form>
+    <div class="wl-danke glass" id="wl-danke" hidden tabindex="-1">
+      <h2>Du stehst auf der <em>Warteliste.</em></h2>
+      <p>Schau in dein Postfach, da liegt eine kurze Bestätigung. Am 4. Januar um 9 Uhr bekommst du den Link zum Buchen. Wenn du vorher Fragen hast, schreib mir an hello@tikabi.de.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var API='https://tikabi-website-check.netlify.app/api/warteliste';
+  var f=document.getElementById('wl-form'),fehler=document.getElementById('wl-fehler'),los=document.getElementById('wl-los'),danke=document.getElementById('wl-danke');
+  function zeigeFehler(t){fehler.textContent=t;fehler.hidden=!t}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();zeigeFehler('');
+    var d={vorname:f.vorname.value,email:f.email.value,angebot:f.angebot.value,website:f.website.value};
+    if(d.vorname.trim().length<2)return zeigeFehler('Wie heißt du? Dein Vorname reicht.');
+    if(!/^\S+@\S+\.\S+$/.test(d.email.trim()))return zeigeFehler('Bitte gib eine gültige E-Mail-Adresse ein.');
+    los.disabled=true;
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(!x.ok){zeigeFehler((x.j&&x.j.fehler)||'Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.');return}
+        f.hidden=true;danke.hidden=false;danke.focus();danke.scrollIntoView({behavior:'smooth',block:'center'});
+      })
+      .catch(function(){zeigeFehler('Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.')})
+      .finally(function(){los.disabled=false});
+  });
+})();
+</script>
+</main>
