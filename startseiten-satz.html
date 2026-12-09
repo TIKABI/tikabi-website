@@ -171,6 +171,13 @@
       <div class="btn-row"><button class="btn btn-primary" type="submit" id="sg-los">Vorschläge schreiben<span aria-hidden="true">→</span></button></div>
     </form>
     <div class="sg-ergebnis" id="sg-ergebnis" aria-live="polite"></div>
+    <!-- Januar-Plätze: wird nach dem Ergebnis eingeblendet, ab 04.01.2027 nicht mehr. Beim Aufräumen am 29.01. entfernen. -->
+    <div class="closing glass" id="sg-januar" style="margin-top:clamp(28px,4vw,44px)" hidden>
+      <p class="eyebrow">Im Januar frei</p>
+      <h2>Soll ich dir die ganze <em>Website machen?</em></h2>
+      <p>Im Januar hab ich 2 Plätze für Website Basic frei: bis zu 5 Seiten für 1.990 €. Schreiben musst du dafür nichts, die Texte mach ich aus deinen Antworten. Die Buchung öffnet am 4. Januar. Wer auf der Warteliste steht, kriegt den Link zuerst.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="warteliste.html">Auf die Warteliste<span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="https://meet.brevo.com/tiffany-katz/kennenlerngesprach-webdesign" target="_blank" rel="noopener">Kennenlerngespräch buchen</a></div>
+    </div>
   </div>
 </section>
 <section class="section" data-stop="Weiter" aria-labelledby="closing-title" style="padding-top:0">
@@ -210,6 +217,7 @@
         });
         if(x.j.tipp)out.appendChild(el('p','sg-hinweis','Noch ein Tipp: '+x.j.tipp));
         out.appendChild(el('p','sg-hinweis','So findest du den richtigen: Lies jeden Vorschlag ohne Bild und Logo. Würde eine fremde Person sofort verstehen, was du anbietest? Nimm den verständlichsten und pass ihn an deine Worte an. Die Vorschläge sind auch in deinem Postfach.'));
+        if(new Date()<new Date('2027-01-04T09:00:00+01:00'))document.getElementById('sg-januar').hidden=false;
         out.scrollIntoView({behavior:'smooth',block:'start'});
       })
       .catch(function(){out.innerHTML='';zeigeFehler('Gerade hat etwas nicht geklappt. Versuch es bitte gleich noch einmal.')})

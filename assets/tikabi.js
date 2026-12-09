@@ -457,12 +457,12 @@
 })();
 
 /* Selbstcheck-Pop-up: einmal pro Besucherin, nach halber Seite oder 30 Sekunden.
-   Geschlossen -> 30 Tage Ruhe, angeklickt -> nie wieder. Nicht auf Check-, Rechts- und Sonderseiten. */
+   Geschlossen -> 30 Tage Ruhe, angeklickt -> nie wieder. Nicht auf Check-, Rechts- und Sonderseiten und nicht beim Satz-Generator (dort meldet sie sich schon an). */
 (() => {
   const pop = document.getElementById('sc-pop');
   if (!pop) return;
   const page = document.body.dataset.page;
-  if (['tools', 'legal', 'notfound', 'links'].includes(page)) return;
+  if (['tools', 'legal', 'notfound', 'links', 'satz'].includes(page)) return;
   const KEY = 'tikabi-selbstcheck-pop';
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { /* Speicher gesperrt: trotzdem nur einmal pro Besuch */ }
