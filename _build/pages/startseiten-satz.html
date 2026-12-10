@@ -29,6 +29,7 @@ world: calm
 .sg-karte .sg-btn-label{color:var(--text-muted);font-size:.85rem;margin:0 0 8px}
 .sg-hinweis{color:var(--text-secondary);margin:0}
 .sg-warte{color:var(--text-secondary)}
+.sg-ki{font-size:.9rem;color:var(--text-muted)}
 </style>
 <section class="page-hero" data-stop="Satz-Generator" aria-labelledby="page-title">
   <div class="wrap">
@@ -114,6 +115,7 @@ world: calm
           k.appendChild(el('p','unter',v.unterzeile));k.appendChild(el('p','sg-btn-label','Button'));k.appendChild(el('p','sg-btn',v.button));out.appendChild(k);
         });
         if(x.j.tipp)out.appendChild(el('p','sg-hinweis','Noch ein Tipp: '+x.j.tipp));
+        out.appendChild(el('p','sg-hinweis sg-ki','Diese Vorschläge hat eine KI geschrieben (Claude von Anthropic). Lies sie deshalb in Ruhe, bevor du sie übernimmst.'));
         out.appendChild(el('p','sg-hinweis','So findest du den richtigen: Lies jeden Vorschlag ohne Bild und Logo. Würde eine fremde Person sofort verstehen, was du anbietest? Nimm den verständlichsten und pass ihn an deine Worte an. Die Vorschläge sind auch in deinem Postfach.'));
         if(new Date()<new Date('2027-01-04T09:00:00+01:00'))document.getElementById('sg-januar').hidden=false;
         out.scrollIntoView({behavior:'smooth',block:'start'});
