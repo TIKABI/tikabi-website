@@ -30,16 +30,32 @@ world: calm
 .wl-danke{padding:clamp(22px,3vw,36px)}
 .wl-danke h2{font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2.1rem);margin:0 0 10px}
 .wl-danke p{color:var(--text-secondary);margin:0}
+.wl-block{margin-bottom:clamp(20px,3vw,32px)}
+.wl-block h2{font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2.1rem);margin:0 0 16px}
+.wl-drei{display:grid;gap:12px;list-style:none;padding:0;margin:0;counter-reset:wl}
+.wl-drei li{padding:16px 20px;color:var(--text-secondary)}
+.wl-drei strong{display:block;color:var(--text-primary);margin-bottom:4px}
+.wl-schritte li{counter-increment:wl;position:relative;padding-left:62px}
+.wl-schritte li::before{content:counter(wl);position:absolute;left:20px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--color-pink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
 </style>
 <section class="page-hero" data-stop="Warteliste" aria-labelledby="page-title">
   <div class="wrap">
-    <p class="eyebrow" data-reveal>Warteliste · Januar</p>
-    <h1 id="page-title" data-reveal>4 Website-Plätze im <em>Januar frei.</em></h1>
-    <p class="lead" data-reveal>2 Plätze für Website Basic, 2 Plätze für Website Premium. Trag dich auf die Warteliste ein, dann bist du am 4. Januar um 9 Uhr als Erste dran. Das Eintragen ist unverbindlich.</p>
+    <p class="eyebrow" data-reveal>Warteliste · 4 Plätze im Januar</p>
+    <h1 id="page-title" data-reveal>Deine neue Website, ohne dass du <em>selbst schreiben musst.</em></h1>
+    <p class="lead" data-reveal>Im Januar hab ich 4 Plätze frei: 2 für Website Basic, 2 für Website Premium. Trag dich ein, dann bist du am 4. Januar um 9 Uhr als Erste dran. Das Eintragen ist unverbindlich.</p>
+    <div class="btn-row" data-reveal><a class="btn btn-primary" href="#wl-form">Auf die Warteliste<span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 <section class="section" style="padding-top:clamp(16px,2vw,32px)" data-stop="Eintragen" aria-label="Warteliste">
   <div class="wrap wl">
+    <div class="wl-block" data-reveal>
+      <h2>Was du dafür <em>nicht brauchst</em></h2>
+      <ul class="wl-drei">
+        <li class="glass"><strong>Keine fertigen Texte</strong>Du füllst einmal mein Onboarding aus. Die Texte mach ich aus deinen Antworten.</li>
+        <li class="glass"><strong>Kein Technikwissen</strong>Gebaut wird von mir. Du musst kein Programm lernen und nichts einrichten.</li>
+        <li class="glass"><strong>Kein Rätselraten beim Preis</strong>Du weißt vorher genau, was es kostet. Website Basic hat einen festen Preis.</li>
+      </ul>
+    </div>
     <div class="wl-pakete">
     <div class="wl-paket glass" data-reveal>
       <p class="plaetze">2 Plätze</p>
@@ -67,6 +83,15 @@ world: calm
       <p class="klein" style="margin:16px 0 0"><a href="webdesign.html#premium">Alle Infos zu Website Premium</a></p>
     </div>
     </div>
+    <div class="wl-block" data-reveal>
+      <h2>So <em>läuft es</em></h2>
+      <ol class="wl-drei wl-schritte">
+        <li class="glass"><strong>Heute eintragen</strong>Vorname und E-Mail reichen. Das ist unverbindlich.</li>
+        <li class="glass"><strong>Am 4. Januar um 9 Uhr bist du dran</strong>Für Website Basic bekommst du als Erste den Link zum Buchen, für Website Premium als Erste einen Termin fürs Kennenlerngespräch.</li>
+        <li class="glass"><strong>Onboarding, Starttag, fertig</strong>Du beantwortest meine Fragen, wir legen zusammen fest, wann deine Website online geht, und ich baue sie.</li>
+      </ol>
+    </div>
+    <blockquote class="ref-quote glass" data-reveal><p>„Du hilfst mir damit wirklich so sehr!“</p><footer>Louisa, Nutritious Heaven</footer></blockquote>
     <form class="wl-form glass" id="wl-form" novalidate data-reveal>
       <label>Dein Vorname
         <input type="text" name="vorname" maxlength="60" autocomplete="given-name" required>
