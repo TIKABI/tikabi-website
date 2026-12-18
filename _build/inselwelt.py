@@ -515,6 +515,9 @@ main{position:relative;z-index:2}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.landed-plane{opacity:1}}
 </style>
+<!-- Besucherstatistik ohne Cookies (Plausible, EU) -->
+<script async src="https://plausible.io/js/pa-SaSNJ0xigScApTa8ZY53y.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
 </head>
 <body>
 ART_DEFS_HERE
