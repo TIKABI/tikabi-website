@@ -227,7 +227,7 @@ def isle_pins(iid, cfg):
         out.append(f'<li><button class="node node-art place" data-place="{iid}:{pid}" style="--x:{x};--y:{y}"><span class="pin"><svg viewBox="0 0 64 64">{ART[PLACE_ART[pid]]}</svg></span><span class="name"><strong>{pname}</strong><small>{title}</small></span></button></li>')
     return '<ul class="nodes">'+''.join(out)+'</ul>'
 
-PLACE_LINK = {'zuhause':'ueber-mich.html','malin':'https://www.instagram.com/tikabiwebdesign/','gaestebuch':'webdesign.html#referenz-nutritious','briefkasten':'kontakt.html','bibliothek':'shop.html','leseecke':'website-check.html#selbstcheck','aussicht':'website-check.html#website-check','wache':'website-waechter.html','atelier':'webdesign.html#basic','studio':'webdesign.html#premium','werkstatt':'webdesign.html#pakete','cafe':'https://meet.brevo.com/tiffany-katz/kennenlerngesprach-webdesign','werkstatt-helfer':'ki-helfer.html','treffpunkt':'kontakt.html','denkstube':'business-gehirn.html'}
+PLACE_LINK = {'zuhause':'ueber-mich.html','malin':'https://www.instagram.com/tikabi.studio/','gaestebuch':'webdesign.html#referenz-nutritious','briefkasten':'kontakt.html','bibliothek':'shop.html','leseecke':'website-check.html#selbstcheck','aussicht':'website-check.html#website-check','wache':'website-waechter.html','atelier':'webdesign.html#basic','studio':'webdesign.html#premium','werkstatt':'webdesign.html#pakete','cafe':'https://meet.brevo.com/tiffany-katz/kennenlerngesprach-webdesign','werkstatt-helfer':'ki-helfer.html','treffpunkt':'kontakt.html','denkstube':'business-gehirn.html'}
 PLACES = {}
 for iid, cfg in ISLES.items():
     for (pid, pname, ic, x, y, title, html, cta) in cfg['places']:

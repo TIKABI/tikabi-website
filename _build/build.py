@@ -33,7 +33,7 @@ ORG = {
     "address": {"@type": "PostalAddress", "addressLocality": "Biedenkopf", "addressRegion": "Hessen", "addressCountry": "DE"},
     "areaServed": "DE",
     "founder": {"@type": "Person", "name": "Tiffany Katz", "jobTitle": "Webdesignerin"},
-    "sameAs": ["https://www.instagram.com/tikabiwebdesign/", "https://de.pinterest.com/TIKABIwebdesign/"],
+    "sameAs": ["https://www.instagram.com/tikabi.studio/", "https://de.pinterest.com/TIKABIwebdesign/"],
 }
 
 GUIDES = [
