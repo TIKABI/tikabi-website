@@ -43,10 +43,10 @@ ICON = {
 # --- Weltkarte (1000 x 560) ---
 WORLD = [
  # id, name, zeile, cx, cy, rx, ry, seed, icon
+ ('helferinsel', 'Helferinsel', 'Kleine KI-Helfer für deinen Alltag', 525, 285, 110, 62, 5, 'gear'),
  ('buecherinsel', 'Bücherinsel', 'Selbst machen, mit Anleitung', 210, 175, 120, 70, 3, 'book'),
  ('klarsicht', 'Klarsicht-Insel', 'Feedback zu deiner Website, automatisch', 790, 160, 115, 65, 7, 'lens'),
  ('gestaltungsinsel', 'Gestaltungsinsel', 'Deine Website gestalten lassen', 800, 410, 150, 88, 11, 'screen'),
- ('helferinsel', 'Helferinsel', 'Kleine KI-Helfer für deinen Alltag', 525, 285, 110, 62, 5, 'gear'),
  ('heimatinsel', 'Heimatinsel', 'Lerne mich kennen', 330, 432, 78, 40, 9, 'house'),
 ]
 START = (95, 470)
@@ -174,7 +174,7 @@ ISLES = {
  'heimatinsel': dict(name='Heimatinsel', zeile='Lerne mich kennen', seed=9, intro='Hier wohne ich. Schau dich um und lerne kennen, wer hinter TIKABI steckt.',
    places=[('zuhause','Mein Zuhause','house',50,40,'Hello, ich bin Tiffany','<p>Ich verbinde einen Blick für Gestaltung mit klaren Strukturen und verständlicher Technik. Webdesign habe ich mir selbst beigebracht, seit 2021 bin ich selbstständig.</p><p>In TIKABI steckt meine Herkunft: <b>TI</b>ffany <b>KA</b>tz aus <b>BI</b>edenkopf. Ich lebe in Hessen mit meinem Mann, meinem Sohn und unserem kleinen Hund Malin.</p>','Mehr über mich'),
            ('malin','Malins Hütte','doghouse',72,34,'Meine Bürokollegin','<p>Malin sorgt für gute Laune und dafür, dass ich regelmäßig vom Bildschirm aufstehe. Auf unseren Spaziergängen kommen mir oft die besten Ideen.</p>','Malin auf Instagram'),
-           ('gaestebuch','Das Gästebuch','guestbook',38,62,'Was Kundinnen sagen','<p class="quote">„Du hilfst mir damit wirklich so sehr!“</p><p class="note">Louisa, Nutritious Heaven</p>','Projekte ansehen'),
+           ('gaestebuch','Das Gästebuch','guestbook',38,62,'Was Kunden sagen','<p class="quote">„Du hilfst mir damit wirklich so sehr!“</p><p class="note">Louisa, Nutritious Heaven</p>','Projekte ansehen'),
            ('briefkasten','Der Briefkasten','mailbox',60,73,'Schreib mir','<p>Per E-Mail, WhatsApp oder Instagram. Ich antworte zügig, ganz ohne Warteschleife.</p>','Zur Kontaktseite')]),
  'helferinsel': dict(name='Helferinsel', zeile='Kleine KI-Helfer für deinen Alltag', seed=5, intro='Hier wohnen kleine Helfer, die dir Aufgaben abnehmen, die jede Woche wiederkommen.',
    places=[('werkstatt-helfer','Die Helfer-Werkstatt','gear',53,38,'So kann ein Helfer aussehen','<ul><li>Zettel und Formulare, die du nicht mehr abtippen musst</li><li>Dieselbe Info nur noch einmal eingeben, der Rest wird übertragen</li><li>Aufgaben, die jede Woche gleich ablaufen</li></ul><p>Der Preis richtet sich nach dem Tool. Du bekommst vorher ein festes Angebot.</p>','Beispiele ansehen'),
@@ -274,7 +274,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <meta property="og:image" content="https://tikabi.de/assets/img/og-tikabi.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TIKABI: Webdesign und digitale Helfer für selbstständige Frauen">
+<meta property="og:image:alt" content="TIKABI: KI-Helfer und Websites für Selbstständige">
 <meta name="twitter:card" content="summary_large_image">
 {{JSONLD}}
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -545,11 +545,11 @@ ART_DEFS_HERE
         <g class="plane">PLANE<animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#orbit"/></animateMotion></g>
       </svg>
     </div>
-    <div class="start-sub"><p class="ss-lead">Webdesign und kleine digitale Helfer für selbstständige Frauen.</p><p class="ss-text">Finde in drei Etappen heraus, welche Insel gerade zu dir und deinem Business passt.</p><a class="cafe-btn" href="https://meet.brevo.com/tiffany-katz/kennenlerngesprach-webdesign" target="_blank" rel="noopener"><span class="cafe-ic"><svg viewBox="0 0 64 64">CAFE_ART</svg></span><span><strong>Lieber erst kennenlernen?</strong><small>Ab ins Café: 20 Minuten, kostenlos</small></span></a></div>
+    <div class="start-sub"><p class="ss-lead">KI-Helfer und Websites für Selbstständige.</p><p class="ss-text">Für alle, die lieber ihr Business machen als Technik. Finde in drei Etappen heraus, welche Insel gerade zu dir passt.</p><a class="cafe-btn" href="https://meet.brevo.com/tiffany-katz/kennenlerngesprach-webdesign" target="_blank" rel="noopener"><span class="cafe-ic"><svg viewBox="0 0 64 64">CAFE_ART</svg></span><span><strong>Lieber erst kennenlernen?</strong><small>Ab ins Café: 20 Minuten, kostenlos</small></span></a></div>
     <a class="cafe-btn cafe-mobile" href="https://meet.brevo.com/tiffany-katz/kennenlerngesprach-webdesign" target="_blank" rel="noopener" aria-label="Kennenlerngespräch vereinbaren, 20 Minuten, kostenlos"><span class="cafe-ic"><svg viewBox="0 0 64 64">CAFE_ART</svg></span><span><strong>Café</strong><small>Kennenlernen</small></span></a>
     <img class="guide" src="assets/img/figur-zeigt.webp" width="733" height="1100" alt="Tiffany als Illustration, sie zeigt auf die Weltkugel">
     <a class="go" href="#quiz" aria-label="Reise starten: Finde in drei Etappen deine Insel"><span>Reise<br>starten</span></a>
-    <h1 class="sr-only">TIKABI: Websites und kleine digitale Helfer für selbstständige Frauen</h1>
+    <h1 class="sr-only">TIKABI: KI-Helfer und Websites für Selbstständige</h1>
   </div>
 </section>
 
@@ -591,7 +591,7 @@ for(var i=0;i<N;i++){var s={};sp(s);S.push(s);}rs();addEventListener("resize",rs
 var PLACES=PLACES_JSON, ISLES=ISLES_JSON;
 var ICON=ICON_JSON;
 /* Quiz */
-var QS={start:{t:"Wobei wünschst du dir gerade Unterstützung?",o:[["website","Bei meiner Website","screen"],["alltag","Bei Aufgaben in meinem Arbeitsalltag","gear"]]},
+var QS={start:{t:"Wobei wünschst du dir gerade Unterstützung?",o:[["alltag","Bei Aufgaben in meinem Arbeitsalltag","gear"],["website","Bei meiner Website","screen"]]},
  hat:{t:"Hast du schon eine Website?",o:[["ja","Ja","check"],["alt","Ja, aber sie ist in die Jahre gekommen","eye"],["nein","Noch nicht","plus"]]},
  wie:{t:"Wie gehst du am liebsten vor?",o:[["selbst","Ich mache es selbst","book"],["wissen","Ich will wissen, was zu tun ist","lens"],["abgeben","Ich gebe es lieber ab","brush"]]},
  nervt:{t:"Was kostet dich im Alltag am meisten Zeit?",o:[["zettel","Zettel und Formulare abtippen","doc"],["doppelt","Dieselben Infos an mehreren Stellen pflegen","screen"],["woche","Aufgaben, die jede Woche gleich ablaufen","gear"]]}};
@@ -674,7 +674,8 @@ for (gx, gy, rx, ry, sd) in [(40, 330, 26, 14, 52), (470, 400, 34, 18, 53)]:
 
 def overview():
     cols = ''
-    for iid, cfg in ISLES.items():
+    for iid in [w[0] for w in WORLD]:
+        cfg = ISLES[iid]
         items = ''.join(f'<li><a href="{PLACE_LINK[pid]}"' + (' target="_blank" rel="noopener"' if PLACE_LINK[pid].startswith('http') else '') + f'>{title}</a></li>'
                         for (pid, pname, ic, x, y, title, html, cta) in cfg['places'])
         cols += f'<div><h3>{cfg["name"]}</h3><ul>{items}</ul></div>'
@@ -683,8 +684,8 @@ def overview():
 
 FRONT = '''---
 file: index.html
-title: TIKABI | Webdesign & digitale Helfer für selbstständige Frauen
-description: Webdesign und kleine digitale Helfer für selbstständige Frauen. Reise durch die TIKABI-Inselwelt und finde heraus, welcher Weg gerade zu dir und deinem Business passt.
+title: TIKABI | KI-Helfer & Websites für Selbstständige
+description: Kleine KI-Helfer, digitale Produkte und besondere Websites für Selbstständige, die lieber ihr Business machen als Technik. Reise durch die TIKABI-Inselwelt und finde deinen Weg.
 page: home
 layout: eigen
 ---

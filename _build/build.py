@@ -26,7 +26,7 @@ ORG = {
     "@type": "ProfessionalService",
     "@id": SITE + "/#tikabi",
     "name": "TIKABI",
-    "description": "Webdesign und digitale Helfer für selbstständige Frauen: PDF-Guides, Website-Check und individuelles Webdesign.",
+    "description": "KI-Helfer, digitale Produkte und Websites für Selbstständige: Business-Gehirn, Website-Wächter, PDF-Guides, Website-Check und Webdesign.",
     "url": SITE + "/",
     "email": "hello@tikabi.de",
     "image": SITE + "/assets/img/og-tikabi.jpg",
