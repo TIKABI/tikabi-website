@@ -1,4 +1,4 @@
-// RSS-Feeds für Pinterest ("Automatisch veröffentlichen"): /pins/tipps.xml, /pins/texte.xml, /pins/google.xml
+// RSS-Feeds für Pinterest ("Automatisch veröffentlichen"): /pins/tipps.xml, /pins/texte.xml, /pins/google.xml, /pins/helfer.xml
 // Jeder Feed enthält nur Pins, deren Datum (deutsche Zeit) erreicht ist. Pinterest prüft den Feed
 // täglich und erstellt aus neuen Einträgen automatisch Pins. Neue Pins: _build/pins.json ergänzen.
 import data from '../../_build/pins.json' with { type: 'json' }
@@ -30,7 +30,7 @@ export default async (req) => {
   <title>TIKABI: ${esc(data.boards[board])}</title>
   <link>https://tikabi.de/</link>
   <atom:link href="https://tikabi.de/pins/${board}.xml" rel="self" type="application/rss+xml"/>
-  <description>Website-Tipps für selbstständige Frauen von TIKABI</description>
+  <description>KI-Helfer und Website-Tipps für Selbstständige von TIKABI</description>
   <language>de-de</language>
 ${items}
 </channel>

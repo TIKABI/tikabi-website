@@ -2,7 +2,8 @@
  "boards": {
   "tipps": "Website-Tipps für Selbstständige",
   "texte": "Startseite & Website-Texte",
-  "google": "Sichtbar bei Google & KI"
+  "google": "Sichtbar bei Google & KI",
+  "helfer": "KI-Helfer für Selbstständige"
  },
  "pins": [
   {
@@ -1924,6 +1925,326 @@
    "link": "https://tikabi.de/check?utm_source=pinterest&utm_medium=pin",
    "image": "https://tikabi.de/assets/pins/pin-192.jpg",
    "alt": "Pin von TIKABI: Erst wissen, dann entscheiden"
+  },
+  {
+   "id": "tikabi-pin-193",
+   "board": "helfer",
+   "date": "2026-12-22",
+   "title": "Routine-Aufgaben im Business abgeben: Das kann ein KI-Helfer übernehmen",
+   "description": "Manche Aufgaben kommen jede Woche wieder und kosten trotzdem jedes Mal Zeit. Genau dafür gibt es kleine KI-Helfer: Sie nehmen dir die Routine ab, du kümmerst dich um dein Business.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-193.jpg",
+   "alt": "Pin von TIKABI: Diese Aufgaben kann ein Helfer übernehmen"
+  },
+  {
+   "id": "tikabi-pin-194",
+   "board": "helfer",
+   "date": "2027-01-01",
+   "title": "Stundenzettel und Formulare digital: Schluss mit Abtippen",
+   "description": "Stundenzettel, Anmeldebögen, Übergabeprotokolle: Was auf Papier ankommt, tippst du abends ab. Ein kleiner Helfer macht daraus ein Formular am Handy und die Daten landen direkt als Tabelle oder PDF bei dir.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-194.jpg",
+   "alt": "Pin von TIKABI: Nie wieder Zettel abtippen"
+  },
+  {
+   "id": "tikabi-pin-195",
+   "board": "helfer",
+   "date": "2027-01-02",
+   "title": "Preise an einer Stelle ändern statt an drei: So hilft ein KI-Helfer",
+   "description": "Ändert sich ein Preis, passt du ihn auf der Website, in der Preisliste und in deiner Angebotsvorlage an. Und vergisst garantiert eine Stelle. Ein Helfer überträgt die Änderung automatisch.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-195.jpg",
+   "alt": "Pin von TIKABI: Ein Preis ändert sich. Du änderst ihn einmal."
+  },
+  {
+   "id": "tikabi-pin-196",
+   "board": "helfer",
+   "date": "2027-01-03",
+   "title": "Belege sortieren mit KI: So nimmt mir ein Helfer die Buchhaltung ab",
+   "description": "Buchhaltung finde ich mehr als nervig. Deshalb sammelt ein kleiner Helfer meine Belege ein, schlägt die Kategorie vor und lädt sie erst hoch, wenn ich zugestimmt habe. So etwas geht auch für dein Business.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-196.jpg",
+   "alt": "Pin von TIKABI: Meine Belege sortiert ein Helfer"
+  },
+  {
+   "id": "tikabi-pin-197",
+   "board": "helfer",
+   "date": "2027-01-04",
+   "title": "Website automatisch prüfen lassen: jede Woche, ohne dass du daran denkst",
+   "description": "Der Website-Wächter prüft deine Website jede Woche automatisch und schickt dir jeden Monat einen kurzen Bericht. Ist etwas kaputt, bekommst du sofort Bescheid. 19 € im Monat, monatlich kündbar.",
+   "link": "https://tikabi.de/website-waechter?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-197.jpg",
+   "alt": "Pin von TIKABI: Jemand passt auf deine Website auf"
+  },
+  {
+   "id": "tikabi-pin-198",
+   "board": "helfer",
+   "date": "2027-01-05",
+   "title": "SSL-Zertifikat abgelaufen? So merkst du es, bevor Besucher es sehen",
+   "description": "Läuft das Sicherheitszertifikat deiner Website ab, warnt der Browser jeden Besucher. Der Website-Wächter prüft das jede Woche und sagt dir rechtzeitig Bescheid.",
+   "link": "https://tikabi.de/website-waechter?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-198.jpg",
+   "alt": "Pin von TIKABI: Abgelaufen merkst du es zu spät"
+  },
+  {
+   "id": "tikabi-pin-199",
+   "board": "helfer",
+   "date": "2027-01-06",
+   "title": "Kaputte Links auf der Website finden, bevor Kunden sie finden",
+   "description": "Eine gelöschte Seite, ein geänderter Link und schon klickt jemand ins Leere. Der Website-Wächter prüft die Links auf deiner Website jede Woche.",
+   "link": "https://tikabi.de/website-waechter?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-199.jpg",
+   "alt": "Pin von TIKABI: Ein Link führt ins Leere"
+  },
+  {
+   "id": "tikabi-pin-200",
+   "board": "helfer",
+   "date": "2027-01-07",
+   "title": "KI im Business: Warum Claude dein Business jedes Mal neu kennenlernt",
+   "description": "Du erklärst der KI immer wieder, was du anbietest und wie du klingst. Mit einem Business-Gehirn liegt alles in einem Ordner, den Claude vor jeder Aufgabe liest.",
+   "link": "https://tikabi.de/business-gehirn?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-200.jpg",
+   "alt": "Pin von TIKABI: Zum zehnten Mal erklären, wer du bist?"
+  },
+  {
+   "id": "tikabi-pin-201",
+   "board": "helfer",
+   "date": "2027-01-08",
+   "title": "KI-Texte, die nach dir klingen: So bringst du der KI deinen Ton bei",
+   "description": "Glatte Sätze, immer dieselben Muster: Man merkt KI-Texten oft an, woher sie kommen. Wenn du deinen Ton aufschreibst und Korrekturen festhältst, klingt es mit der Zeit nach dir.",
+   "link": "https://tikabi.de/business-gehirn?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-201.jpg",
+   "alt": "Pin von TIKABI: Klingt nach KI statt nach dir?"
+  },
+  {
+   "id": "tikabi-pin-202",
+   "board": "helfer",
+   "date": "2027-01-09",
+   "title": "Kunden-Onboarding: Alle Unterlagen an einem Ort statt per Mail",
+   "description": "Logo per Mail, Texte im Chat, Fotos irgendwo in der Cloud: Bei neuen Kunden suchst du oft alles zusammen. Ein Onboarding an einem Ort spart dir das Hinterherlaufen.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-202.jpg",
+   "alt": "Pin von TIKABI: Nicht mehr Unterlagen hinterherlaufen"
+  },
+  {
+   "id": "tikabi-pin-203",
+   "board": "helfer",
+   "date": "2027-01-10",
+   "title": "Social Media automatisieren: So posten sich meine Beiträge selbst",
+   "description": "Texte schreiben, Grafiken bauen, jeden Beitrag einzeln planen: Das kostet jede Woche viel Zeit. Bei mir erscheinen Beiträge, Storys, Pins und LinkedIn-Posts automatisch, nachdem ich sie freigegeben habe.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-203.jpg",
+   "alt": "Pin von TIKABI: So erscheinen meine Posts von allein"
+  },
+  {
+   "id": "tikabi-pin-204",
+   "board": "helfer",
+   "date": "2027-01-11",
+   "title": "Social-Media-Texte per Sprachnachricht: Die KI schreibt mit",
+   "description": "Lieber reden als schreiben? Dann schick deine Gedanken als Sprachnachricht. Die KI schreibt daraus Texte, baut Grafiken in deinem Look und plant deinen Monat.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-204.jpg",
+   "alt": "Pin von TIKABI: Erzählen statt tippen"
+  },
+  {
+   "id": "tikabi-pin-205",
+   "board": "helfer",
+   "date": "2027-01-12",
+   "title": "Was KI im Business nicht übernehmen kann (und auch nicht soll)",
+   "description": "Ein KI-Helfer nimmt dir Routine ab. Entscheiden, Gespräche führen und dein Gefühl für dein Business bleiben bei dir. Und das ist auch gut so.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-205.jpg",
+   "alt": "Pin von TIKABI: Was ein Helfer nicht kann"
+  },
+  {
+   "id": "tikabi-pin-206",
+   "board": "helfer",
+   "date": "2027-01-13",
+   "title": "KI-Helfer ohne Technikwissen nutzen: Geht das?",
+   "description": "Du willst Routine abgeben, aber Technik ist nicht deins? Musst du auch nicht. Ich baue den Helfer, du bekommst eine einfache Anleitung und arbeitest danach allein damit.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-206.jpg",
+   "alt": "Pin von TIKABI: Muss ich dafür technisch fit sein?"
+  },
+  {
+   "id": "tikabi-pin-207",
+   "board": "helfer",
+   "date": "2027-01-14",
+   "title": "Laufende Kosten für KI-Helfer: Womit du rechnen solltest",
+   "description": "Bevor du einen Helfer bauen lässt, solltest du wissen, was danach im Monat anfällt. Bei mir steht das schon im Angebot und die Kosten laufen direkt über deine eigenen Konten.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-207.jpg",
+   "alt": "Pin von TIKABI: Was kostet ein Helfer im Monat?"
+  },
+  {
+   "id": "tikabi-pin-208",
+   "board": "helfer",
+   "date": "2027-01-15",
+   "title": "KI-Helfer ohne Abhängigkeit: Er läuft in deinen eigenen Konten",
+   "description": "Ein Helfer sollte dich nicht abhängig machen. Deshalb richte ich ihn in deinen eigenen Konten ein. Nach der Übergabe arbeitest du ganz allein damit.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-208.jpg",
+   "alt": "Pin von TIKABI: Dein Helfer läuft in deinen Konten"
+  },
+  {
+   "id": "tikabi-pin-209",
+   "board": "helfer",
+   "date": "2027-01-16",
+   "title": "KI-Helfer bauen lassen: der Ablauf in 4 Schritten",
+   "description": "Erst erzählst du mir, was dich Zeit kostet. Dann bekommst du ein festes Angebot. Ich baue den Helfer, richte ihn in deinen Konten ein und du bekommst eine kurze Anleitung.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-209.jpg",
+   "alt": "Pin von TIKABI: In vier Schritten zu deinem Helfer"
+  },
+  {
+   "id": "tikabi-pin-210",
+   "board": "helfer",
+   "date": "2027-01-17",
+   "title": "Lohnt sich Automatisierung für mein Business? 4 Anzeichen",
+   "description": "Nicht jede Aufgabe braucht einen Helfer. Aber wenn etwas jede Woche gleich abläuft, fehleranfällig ist und dich nervt, lohnt sich ein genauer Blick.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-210.jpg",
+   "alt": "Pin von TIKABI: Woran du merkst, dass sich ein Helfer lohnt"
+  },
+  {
+   "id": "tikabi-pin-211",
+   "board": "helfer",
+   "date": "2027-01-18",
+   "title": "Zeitfresser im Business finden: die Notizzettel-Übung",
+   "description": "Du weißt nicht, welche Aufgabe du abgeben könntest? Schreib eine Woche lang auf, was dich nervt und immer wieder kommt. Daraus wird deine Liste für einen Helfer.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-211.jpg",
+   "alt": "Pin von TIKABI: Eine Woche lang aufschreiben, was nervt"
+  },
+  {
+   "id": "tikabi-pin-212",
+   "board": "helfer",
+   "date": "2027-01-19",
+   "title": "Kleine KI-Helfer statt teurer Software für Selbstständige",
+   "description": "Große Software kann viel, kostet viel und will gelernt werden. Ein kleiner Helfer macht genau die eine Aufgabe, die dich Zeit kostet. Nicht mehr und nicht weniger.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-212.jpg",
+   "alt": "Pin von TIKABI: Ein kleiner Helfer statt großer Software"
+  },
+  {
+   "id": "tikabi-pin-213",
+   "board": "helfer",
+   "date": "2027-01-20",
+   "title": "Startseiten-Überschrift mit KI: kostenloser Satz-Generator",
+   "description": "Der Satz ganz oben auf deiner Startseite entscheidet, ob jemand bleibt. Der kostenlose Satz-Generator schreibt dir in einer Minute drei Vorschläge.",
+   "link": "https://tikabi.de/startseiten-satz.html?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-213.jpg",
+   "alt": "Pin von TIKABI: Der erste Satz deiner Startseite, mit KI"
+  },
+  {
+   "id": "tikabi-pin-214",
+   "board": "helfer",
+   "date": "2027-01-21",
+   "title": "Business-Gehirn für Claude: Diese Infos gehören hinein",
+   "description": "Damit Claude in deinem Ton schreibt, braucht es die wichtigsten Infos über dein Business an einem Ort. Diese vier Bausteine sind der Anfang.",
+   "link": "https://tikabi.de/business-gehirn?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-214.jpg",
+   "alt": "Pin von TIKABI: Was in dein Business-Gehirn gehört"
+  },
+  {
+   "id": "tikabi-pin-215",
+   "board": "helfer",
+   "date": "2027-01-22",
+   "title": "Claude lernt aus deinen Korrekturen: So geht es",
+   "description": "Nervt es dich, der KI immer wieder dasselbe zu sagen? Halte deine Korrekturen als Regeln fest. Dann liest Claude sie vor jeder Aufgabe mit und macht den Fehler nicht noch mal.",
+   "link": "https://tikabi.de/business-gehirn?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-215.jpg",
+   "alt": "Pin von TIKABI: Einmal korrigieren, nicht jedes Mal"
+  },
+  {
+   "id": "tikabi-pin-216",
+   "board": "helfer",
+   "date": "2027-01-23",
+   "title": "Immer gleiche Kundenanfragen per Mail: So sparst du Zeit",
+   "description": "Preis, Ablauf, freie Termine: Manche Fragen kommen jede Woche. Beantworte sie auf deiner Website, leg Vorlagen an und lass einen Helfer vorsortieren.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-216.jpg",
+   "alt": "Pin von TIKABI: Jede Woche dieselben Mails?"
+  },
+  {
+   "id": "tikabi-pin-217",
+   "board": "helfer",
+   "date": "2027-01-24",
+   "title": "Terminerinnerungen automatisch verschicken: weniger Ausfälle",
+   "description": "Vergessene Termine kosten dich Zeit und Geld. Ein Helfer schickt deinen Kunden automatisch eine Erinnerung, ohne dass du daran denken musst.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-217.jpg",
+   "alt": "Pin von TIKABI: Erinnerungen, die sich selbst verschicken"
+  },
+  {
+   "id": "tikabi-pin-218",
+   "board": "helfer",
+   "date": "2027-01-25",
+   "title": "Kursanmeldungen digital sammeln: direkt als Liste",
+   "description": "Anmeldungen kommen per Mail, WhatsApp und auf Zetteln? Ein Formular sammelt alles an einem Ort und deine Teilnehmerliste füllt sich von selbst.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-218.jpg",
+   "alt": "Pin von TIKABI: Anmeldungen ohne Zettelwirtschaft"
+  },
+  {
+   "id": "tikabi-pin-219",
+   "board": "helfer",
+   "date": "2027-01-26",
+   "title": "KI-Helfer oder ChatGPT: Was ist der Unterschied?",
+   "description": "Im Chat musst du jedes Mal neu fragen und das Ergebnis selbst weiterverarbeiten. Ein Helfer erledigt seine Aufgabe im Hintergrund und du bekommst nur noch das Ergebnis.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-219.jpg",
+   "alt": "Pin von TIKABI: ChatGPT fragen oder einen Helfer haben?"
+  },
+  {
+   "id": "tikabi-pin-220",
+   "board": "helfer",
+   "date": "2027-01-27",
+   "title": "Was kostet ein KI-Helfer für Selbstständige?",
+   "description": "Jeder Helfer ist anders, deshalb gibt es keinen Einheitspreis. Aber du bekommst vorher ein festes Angebot und weißt auch, welche laufenden Kosten anfallen.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-220.jpg",
+   "alt": "Pin von TIKABI: Was kostet ein KI-Helfer?"
+  },
+  {
+   "id": "tikabi-pin-221",
+   "board": "helfer",
+   "date": "2027-01-28",
+   "title": "Website-Bericht jeden Monat: Gesamtnote und die 3 wichtigsten Punkte",
+   "description": "Statt selbst regelmäßig nachzusehen, bekommst du jeden Monat einen kurzen Bericht über deine Website. Mit Gesamtnote, Vergleich zum Vormonat und den drei wichtigsten Punkten.",
+   "link": "https://tikabi.de/website-waechter?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-221.jpg",
+   "alt": "Pin von TIKABI: Ein kurzer Bericht statt selbst nachsehen"
+  },
+  {
+   "id": "tikabi-pin-222",
+   "board": "helfer",
+   "date": "2027-01-29",
+   "title": "Wiederkehrende Aufgaben automatisieren: der Montags-Test",
+   "description": "Wenn du jede Woche dieselben Schritte machst, ist das ein gutes Zeichen: Genau so etwas kann ein Helfer übernehmen.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-222.jpg",
+   "alt": "Pin von TIKABI: Jeden Montag dieselben Schritte?"
+  },
+  {
+   "id": "tikabi-pin-223",
+   "board": "helfer",
+   "date": "2027-01-30",
+   "title": "Mehr Zeit für dein Business: Was du mit der gesparten Zeit machst",
+   "description": "Ein Helfer spart dir vielleicht eine Stunde pro Woche. Klingt wenig, sind aber über 50 Stunden im Jahr. Für Kunden, Ideen oder Feierabend.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-223.jpg",
+   "alt": "Pin von TIKABI: Wofür nutzt du die gewonnene Stunde?"
+  },
+  {
+   "id": "tikabi-pin-224",
+   "board": "helfer",
+   "date": "2027-01-31",
+   "title": "Kostenloses Kennenlernen: Welche Aufgabe kann ein Helfer übernehmen?",
+   "description": "Im kostenlosen Kennenlernen erzählst du mir, was dich jede Woche Zeit kostet. Ich sage dir ehrlich, ob ein Helfer sich lohnt.",
+   "link": "https://tikabi.de/ki-helfer?utm_source=pinterest&utm_medium=pin&utm_campaign=jan-helfer",
+   "image": "https://tikabi.de/assets/pins/pin-224.jpg",
+   "alt": "Pin von TIKABI: Was kostet dich jede Woche Zeit?"
   }
  ]
 }
