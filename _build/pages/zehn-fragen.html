@@ -1,0 +1,75 @@
+---
+file: zehn-fragen.html
+title: Zehn Fragen, dann kennt dich Claude | TIKABI
+description: Ein Text zum Kopieren, mit dem Claude dich zu deinem Business ausfragt. Danach musst du nicht mehr in jedem Chat von vorn anfangen. Kostenlos.
+page: guides
+world: calm
+---
+<style>
+.zf-box{padding:clamp(18px,3vw,32px)}
+.zf-text{white-space:pre-line;margin:0 0 20px;padding:clamp(16px,2.4vw,24px);border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);line-height:1.65;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.zf-box h2{margin:0 0 14px;font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.zf-box .btn{border:0;cursor:pointer;font-family:inherit}
+.zf-stack{display:grid;gap:clamp(18px,2.4vw,28px);max-width:820px}
+</style>
+<main id="main">
+<section class="page-hero article-hero" data-stop="Zehn Fragen" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Für dich, kostenlos</p>
+    <h1 id="page-title" data-reveal>Zehn Fragen, dann <em>kennt dich Claude.</em></h1>
+    <p class="lead" data-reveal>Kopier den Text in einen neuen Chat und beantworte die Fragen. Am Ende hast du eine Seite über dein Business, die du der KI jedes Mal mitgeben kannst.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(8px,2vw,24px)" data-stop="Kopieren" aria-label="Texte zum Kopieren">
+  <div class="wrap"><div class="zf-stack">
+    <div class="glass zf-box">
+      <h2>1. Lass dich ausfragen</h2>
+      <p class="zf-text" id="zf-1">Ich bin selbstständig und du sollst mein Business kennenlernen. Stell mir zehn Fragen, immer nur eine auf einmal. Frag nach, wenn etwas unklar ist. Erfinde nichts.
+
+Darum soll es gehen:
+1. Was ich anbiete
+2. Was es kostet
+3. Für wen es ist
+4. Womit meine Kunden zu mir kommen
+5. Was danach für sie anders ist
+6. Wie die Zusammenarbeit abläuft
+7. Wer ich bin und warum ich das mache
+8. Wie ich rede und wie ich Leute begrüße
+9. Was ich nie sagen würde
+10. Was bei mir gerade dran ist
+
+Schreib danach alles auf einer Seite zusammen, mit Überschriften. Ich lese drüber und sag dir, was nicht passt.</p>
+      <button class="btn btn-primary" type="button" data-kopieren="zf-1">Text kopieren</button>
+    </div>
+    <div class="glass zf-box">
+      <h2>2. Speicher dir die Seite</h2>
+      <p>Lies sie einmal durch und korrigiere, was nicht stimmt. Danach legst du sie als Datei oder Notiz ab. Stichpunkte als Antworten reichen übrigens völlig.</p>
+    </div>
+    <div class="glass zf-box">
+      <h2>3. Gib sie beim nächsten Mal gleich mit</h2>
+      <p class="zf-text" id="zf-2">Hier ist eine Seite über mein Business. Lies sie zuerst. Schreib mir dann einen kurzen Beitrag zu diesem Thema: [dein Thema]. So, wie ich rede. Wenn dir etwas fehlt, frag mich.</p>
+      <button class="btn btn-primary" type="button" data-kopieren="zf-2">Text kopieren</button>
+    </div>
+    <p class="hint">Das geht im ganz normalen Chat. Schreib keine Passwörter und keine Daten von deinen Kunden rein. Lies immer drüber, bevor du etwas veröffentlichst.</p>
+    <div class="glass zf-box">
+      <p class="eyebrow">Wenn du mehr willst</p>
+      <h2>Das Business-Gehirn ist die große Version</h2>
+      <p>Ein ganzer Ordner auf deinem Computer, den Claude jedes Mal selbst zuerst liest. Du musst nichts mehr mitgeben. Mit dem Guide machst du es für 29 € selbst oder ich richte ihn dir für 249 € ein.</p>
+      <p style="margin-top:18px"><a class="btn btn-secondary" href="business-gehirn.html">Zum Business-Gehirn<span aria-hidden="true">→</span></a></p>
+    </div>
+  </div></div>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-kopieren]').forEach(function(b){
+  var alt=b.textContent;
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.kopieren);
+    function markieren(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+    function fertig(t){b.textContent=t;setTimeout(function(){b.textContent=alt;},2500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(el.textContent.trim()).then(function(){fertig('Kopiert');},function(){markieren();fertig('Markiert, jetzt kopieren');});
+    }else{markieren();fertig('Markiert, jetzt kopieren');}
+  });
+});
+</script>
