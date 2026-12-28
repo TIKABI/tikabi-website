@@ -37,7 +37,7 @@ ORG = {
 }
 
 GUIDES = [
-    ("7 Website-Fehler", "PDF-Guide: Erkenne, was deine Besucherinnen ausbremst.", "7.00", "PAYHIP_FEHLER", "assets/img/cover-fehler.webp"),
+    ("7 Website-Fehler", "PDF-Guide: Erkenne, was deine Besucher ausbremst.", "7.00", "PAYHIP_FEHLER", "assets/img/cover-fehler.webp"),
     ("Eine Startseite mit Klarheit", "PDF-Guide: Bringe dein Angebot in sieben Schritten auf den Punkt.", "9.00", "PAYHIP_STARTSEITE", "assets/img/cover-startseite.webp"),
     ("Der komplette Website-Guide", "PDF-Arbeitsbuch für Struktur und Texte deiner gesamten Website.", "47.00", "PAYHIP_KOMPLETT", "assets/img/cover-komplett.webp"),
 ]

@@ -463,6 +463,7 @@
   if (!pop) return;
   const page = document.body.dataset.page;
   if (['tools', 'legal', 'notfound', 'links', 'satz', 'warteliste'].includes(page)) return;
+  if (/business-gehirn/.test(location.pathname)) return; // dort soll nichts vom Business-Gehirn ablenken
   const KEY = 'tikabi-selbstcheck-pop';
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { /* Speicher gesperrt: trotzdem nur einmal pro Besuch */ }
